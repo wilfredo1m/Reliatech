@@ -922,7 +922,7 @@ function renderCatalog(items) {
         <div class="controls">
           <input class="qty" type="number" value="1" min="1" oninput="this.value = Math.max(1, this.value)">
           ${colorOptionsHTML}
-          <button class="order-btn" onclick="addToCart('${escapeHtml(item.Name)}', ${item.Price}, this)">
+          <button class="order-btn" onclick="addToCart('${escapeHtml(item.Name)}', ${item.Price}, '${escapeHtml(images[0])}', this)">
             Add to Cart
           </button>
         </div>
@@ -1026,20 +1026,22 @@ overlay.onclick = () => {
   overlay.classList.remove("show");
 };
 
-function addToCart(name, price, buttonEl) {
+function addToCart(name, price, imgPath, buttonEl) {
   const controlsDiv = buttonEl.parentElement;
   const qtyInput = controlsDiv.querySelector(".qty");
   const colorSelect = controlsDiv.querySelector(".color");
   
   let qty = Math.max(1, parseInt(qtyInput.value) || 1);
   let color = colorSelect ? colorSelect.value : "N/A";
+  // Convert relative paths like "Images/pic.webp" into full web URLs for email clients
+  const fullImgUrl = new URL(imgPath, window.location.origin).href;
 
   const existingItem = cart.find(item => item.name === name && item.color === color);
   
   if (existingItem) {
     existingItem.qty += qty;
   } else {
-    cart.push({ name, price: +price, qty, color });
+    cart.push({ name, price: +price, qty, color, image: fullImgUrl });
   }
 
   showToast("Added to cart");

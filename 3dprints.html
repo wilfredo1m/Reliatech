@@ -933,8 +933,15 @@ function renderCatalog(items) {
   });
 
   initLightbox();
-}
 
+  // Restore previously selected category tab if the user refreshed the page
+  const savedFilter = sessionStorage.getItem("activeFilter");
+  if (savedFilter && savedFilter !== "all") {
+    const targetBtn = document.querySelector(`.filter-btn[data-filter="${savedFilter}"]`);
+    if (targetBtn) targetBtn.click();
+  }
+}
+  
 /* ================= CAROUSEL IMAGE CYCLER ================= */
 // Handles clicking the previous (-1) or next (+1) buttons on a product card
 function stepImg(btn, dir) {
@@ -962,6 +969,7 @@ filterButtons.forEach(button => {
     button.classList.add("active");
     
     const filter = button.dataset.filter;
+    sessionStorage.setItem("activeFilter", filter); // Remember selected tab on refresh
     const cards = document.querySelectorAll(".product-card");
     const customSection = document.getElementById("customRequestSection");
     const productsContainer = document.getElementById("productsContainer");

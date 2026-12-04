@@ -349,6 +349,66 @@ body.light-theme .product-card {
   transform: scale(1.04);                  /* Smoother zoom action */
 }
 
+/* ================= MULTI-IMAGE CARD CAROUSEL ================= */
+/* Container holding the product photo, arrow buttons, and indicator dots */
+.card-carousel {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Left & right arrow buttons (hidden until user hovers over the product card) */
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0, 0, 0, 0.65);
+  color: #fff;
+  border: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-weight: bold;
+  z-index: 2;
+  opacity: 0;
+  transition: 0.2s;
+}
+
+/* Reveal arrows when hovering anywhere on the card */
+.product-card:hover .carousel-btn {
+  opacity: 1;
+}
+
+.carousel-btn.prev { left: 8px; }
+.carousel-btn.next { right: 8px; }
+
+/* Bottom dot bar showing how many photos an item has */
+.carousel-dots {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 5px;
+  z-index: 2;
+}
+
+/* Individual inactive dots */
+.carousel-dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.45);
+}
+
+/* Active dot highlighted in brand orange */
+.carousel-dots span.active {
+  background: #f1641e;
+  transform: scale(1.2);
+}
+
+
+  
 .product-info {
   padding: 18px;
   display: flex;
@@ -838,8 +898,23 @@ function renderCatalog(items) {
     card.className = "product-card";
     card.dataset.category = item.Category;
 
+    // Split comma-separated image paths from the Catalog sheet into a clean array
+    const images = item.Image ? item.Image.split(",").map(s => s.trim()).filter(Boolean) : [""];
+    
+    // Only show carousel arrows and dots if the item actually has 2 or more photos
+    const hasMulti = images.length > 1;
+    const dotsHTML = hasMulti
+      ? `<div class="carousel-dots">${images.map((_, idx) => `<span class="${idx === 0 ? 'active' : ''}"></span>`).join("")}</div>`
+      : "";
+
+    // Build the product card with the image carousel wrapper and data attributes for tracking
     card.innerHTML = `
-      <img src="${item.Image}" loading="lazy" alt="${item.Name}">
+      <div class="card-carousel" data-images='${JSON.stringify(images)}' data-idx="0">
+        ${hasMulti ? `<button class="carousel-btn prev" onclick="stepImg(this, -1)">‹</button>` : ""}
+        <img src="${images[0]}" loading="lazy" alt="${item.Name}">
+        ${hasMulti ? `<button class="carousel-btn next" onclick="stepImg(this, 1)">›</button>` : ""}
+        ${dotsHTML}
+      </div>
       <div class="product-info">
         <h3>${item.Name}</h3>
         <div class="price">$${item.Price}</div>
@@ -859,6 +934,25 @@ function renderCatalog(items) {
   initLightbox();
 }
 
+/* ================= CAROUSEL IMAGE CYCLER ================= */
+// Handles clicking the previous (-1) or next (+1) buttons on a product card
+function stepImg(btn, dir) {
+  const wrap = btn.parentElement;                        // Grab the .card-carousel container
+  const imgs = JSON.parse(wrap.dataset.images);          // Parse the stored array of image URLs
+  
+  // Calculate the next image index, looping cleanly at both ends
+  let idx = (parseInt(wrap.dataset.idx) + dir + imgs.length) % imgs.length;
+  
+  wrap.dataset.idx = idx;                                // Save the new active index
+  wrap.querySelector("img").src = imgs[idx];             // Swap the visible image source
+  
+  // Move the orange highlight dot to match the active image
+  wrap.querySelectorAll(".carousel-dots span").forEach((dot, i) => {
+    dot.classList.toggle("active", i === idx);
+  });
+}
+
+  
 /* ================= FILTER & TOGGLE ENGINE ================= */
 const filterButtons = document.querySelectorAll(".filter-btn");
 filterButtons.forEach(button => {

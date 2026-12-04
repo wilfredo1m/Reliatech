@@ -974,7 +974,8 @@ filterButtons.forEach(button => {
       productsContainer.style.display = "grid"; 
       
       cards.forEach(card => {
-        if (filter === "all" || card.dataset.category === filter) {
+        const categories = (card.dataset.category || "").split(",").map(c => c.trim().toLowerCase());
+        if (filter === "all" || categories.includes(filter.toLowerCase())) {
           card.style.display = ""; 
         } else {
           card.style.display = "none";

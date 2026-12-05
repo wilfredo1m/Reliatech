@@ -970,28 +970,35 @@ function updateCardPrice(selectEl) {
     card.querySelector(".price").textContent = `$${newPrice}`;
   }
 
-  // 2. Match Variant Name to Carousel Image
+  // 2. Match Variant Name to Carousel Image (defaults to imgs[0] if no matching photo exists)
   const wrap = card.querySelector(".card-carousel");
   const imgs = JSON.parse(wrap.dataset.images);
   const variantName = selectedOpt.value.toLowerCase().trim();
 
-  // If "Select an option" is chosen, reset to the main hero image (index 0)
   let matchIdx = 0;
 
   if (variantName) {
-    // Normalize text (remove spaces/dashes) and also grab the base word before "-" or "("
     const cleanFull = variantName.replace(/[\s\-_]+/g, "");
     const cleanBase = variantName.split(/[\-\(]/)[0].trim().replace(/[\s\-_]+/g, "");
 
-    const foundIdx = imgs.findIndex(path => {
+    // Pass 1: Exact full match (e.g. "loveballmedium" -> "Loveball-Medium.webp")
+    let foundIdx = imgs.findIndex(path => {
       const fileName = path.split("/").pop().split(".")[0].toLowerCase().replace(/[\s\-_]+/g, "");
-      return fileName.includes(cleanFull) || (cleanBase && fileName.includes(cleanBase));
+      return fileName.includes(cleanFull);
     });
+
+    // Pass 2: Base name fallback (e.g. "greatballregular" -> "Greatball.webp")
+    if (foundIdx === -1 && cleanBase) {
+      foundIdx = imgs.findIndex(path => {
+        const fileName = path.split("/").pop().split(".")[0].toLowerCase().replace(/[\s\-_]+/g, "");
+        return fileName.includes(cleanBase);
+      });
+    }
 
     if (foundIdx !== -1) matchIdx = foundIdx;
   }
 
-  // Jump the carousel & dots to the matched photo
+  // Jump the carousel & dots to the matched photo (or imgs[0] fallback)
   wrap.dataset.idx = matchIdx;
   wrap.querySelector("img").src = imgs[matchIdx];
   wrap.querySelectorAll(".carousel-dots span").forEach((dot, i) => {

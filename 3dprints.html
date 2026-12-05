@@ -449,7 +449,8 @@ body.light-theme .product-card {
 }
 
 .qty,
-.color {
+.color,
+.variant {
   flex:1;
   min-width:90px;
   padding:10px;
@@ -460,7 +461,8 @@ body.light-theme .product-card {
 }
 
 body.light-theme .qty,
-body.light-theme .color {
+body.light-theme .color,
+body.light-theme .variant {
   background:#e6e6e6;
   color:#000;
 }
@@ -895,6 +897,21 @@ function renderCatalog(items) {
       colorOptionsHTML += `</select>`;
     }
 
+    const hasVariants = item.Variants && item.Variants.toString().toLowerCase() !== "n/a" && item.Variants.toString().trim() !== "";
+    let variantOptionsHTML = "";
+    let displayPrice = item.Price;
+
+    if (hasVariants) {
+      const variantList = item.Variants.split(",").map(v => v.trim()).filter(Boolean);
+      variantOptionsHTML = `<select class="variant" onchange="updateCardPrice(this)">`;      variantOptionsHTML += `<option value="" data-price="${item.Price}">Select an option</option>`;
+      variantList.forEach(entry => {
+        const [vName, vPrice] = entry.split(":").map(s => s.trim());
+        const priceVal = vPrice || item.Price;
+        variantOptionsHTML += `<option value="${escapeHtml(vName)}" data-price="${priceVal}">${escapeHtml(vName)} ($${priceVal})</option>`;
+      });
+      variantOptionsHTML += `</select>`;
+    }
+
     const card = document.createElement("div");
     card.className = "product-card";
     card.dataset.category = item.Category;
@@ -918,10 +935,11 @@ function renderCatalog(items) {
       </div>
       <div class="product-info">
         <h3>${item.Name}</h3>
-        <div class="price">$${item.Price}</div>
+        <div class="price">$${displayPrice}</div>
         <p>${item.Description}</p>
         <div class="controls">
           <input class="qty" type="number" value="1" min="1" oninput="this.value = Math.max(1, this.value)">
+          ${variantOptionsHTML}
           ${colorOptionsHTML}
           <button class="order-btn" onclick="addToCart('${escapeHtml(item.Name)}', ${item.Price}, '${escapeHtml(images[0])}', this)">
             Add to Cart
@@ -939,6 +957,14 @@ function renderCatalog(items) {
   if (savedFilter && savedFilter !== "all") {
     const targetBtn = document.querySelector(`.filter-btn[data-filter="${savedFilter}"]`);
     if (targetBtn) targetBtn.click();
+  }
+}
+
+function updateCardPrice(selectEl) {
+  const selectedOpt = selectEl.options[selectEl.selectedIndex];
+  const newPrice = selectedOpt.dataset.price;
+  if (newPrice) {
+    selectEl.closest(".product-info").querySelector(".price").textContent = `$${newPrice}`;
   }
 }
   
@@ -1040,18 +1066,29 @@ function addToCart(name, price, imgPath, buttonEl) {
   const controlsDiv = buttonEl.parentElement;
   const qtyInput = controlsDiv.querySelector(".qty");
   const colorSelect = controlsDiv.querySelector(".color");
+  const variantSelect = controlsDiv.querySelector(".variant");
+
+  if (variantSelect && !variantSelect.value) {
+    alert("Please select an option first.");
+    return;
+  }
   
   let qty = Math.max(1, parseInt(qtyInput.value) || 1);
   let color = colorSelect ? colorSelect.value : "N/A";
+  let finalName = variantSelect ? `${name} (${variantSelect.value})` : name;
+  let finalPrice = variantSelect
+    ? parseFloat(variantSelect.options[variantSelect.selectedIndex].dataset.price)
+    : +price;
+
   // Convert relative paths like "Images/pic.webp" into full web URLs for email clients
   const fullImgUrl = new URL(imgPath, window.location.origin).href;
 
-  const existingItem = cart.find(item => item.name === name && item.color === color);
+  const existingItem = cart.find(item => item.name === finalName && item.color === color);
   
   if (existingItem) {
     existingItem.qty += qty;
   } else {
-    cart.push({ name, price: +price, qty, color, image: fullImgUrl });
+    cart.push({ name: finalName, price: finalPrice, qty, color, image: fullImgUrl });
   }
 
   showToast("Added to cart");

@@ -961,11 +961,42 @@ function renderCatalog(items) {
 }
 
 function updateCardPrice(selectEl) {
+  const card = selectEl.closest(".product-card");
   const selectedOpt = selectEl.options[selectEl.selectedIndex];
   const newPrice = selectedOpt.dataset.price;
+
+  // 1. Update Price
   if (newPrice) {
-    selectEl.closest(".product-info").querySelector(".price").textContent = `$${newPrice}`;
+    card.querySelector(".price").textContent = `$${newPrice}`;
   }
+
+  // 2. Match Variant Name to Carousel Image
+  const wrap = card.querySelector(".card-carousel");
+  const imgs = JSON.parse(wrap.dataset.images);
+  const variantName = selectedOpt.value.toLowerCase().trim();
+
+  // If "Select an option" is chosen, reset to the main hero image (index 0)
+  let matchIdx = 0;
+
+  if (variantName) {
+    // Normalize text (remove spaces/dashes) and also grab the base word before "-" or "("
+    const cleanFull = variantName.replace(/[\s\-_]+/g, "");
+    const cleanBase = variantName.split(/[\-\(]/)[0].trim().replace(/[\s\-_]+/g, "");
+
+    const foundIdx = imgs.findIndex(path => {
+      const fileName = path.split("/").pop().split(".")[0].toLowerCase().replace(/[\s\-_]+/g, "");
+      return fileName.includes(cleanFull) || (cleanBase && fileName.includes(cleanBase));
+    });
+
+    if (foundIdx !== -1) matchIdx = foundIdx;
+  }
+
+  // Jump the carousel & dots to the matched photo
+  wrap.dataset.idx = matchIdx;
+  wrap.querySelector("img").src = imgs[matchIdx];
+  wrap.querySelectorAll(".carousel-dots span").forEach((dot, i) => {
+    dot.classList.toggle("active", i === matchIdx);
+  });
 }
   
 /* ================= CAROUSEL IMAGE CYCLER ================= */
@@ -1080,8 +1111,12 @@ function addToCart(name, price, imgPath, buttonEl) {
     ? parseFloat(variantSelect.options[variantSelect.selectedIndex].dataset.price)
     : +price;
 
+  // Grab whichever image is currently active in the card carousel (e.g. the matched variant photo)
+  const cardImg = buttonEl.closest(".product-card").querySelector(".card-carousel img");
+  const activeImgPath = cardImg ? cardImg.getAttribute("src") : imgPath;
+
   // Convert relative paths like "Images/pic.webp" into full web URLs for email clients
-  const fullImgUrl = new URL(imgPath, window.location.origin).href;
+  const fullImgUrl = new URL(activeImgPath, window.location.origin).href;
 
   const existingItem = cart.find(item => item.name === finalName && item.color === color);
   

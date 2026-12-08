@@ -301,12 +301,71 @@ body.light-theme .filter-btn.active {
   box-shadow: 0 0 15px rgba(241, 100, 30, 0.4) !important;
 }
 
+/* ================= ETSY-STYLE SORT BAR ================= */
+.catalog-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 40px;
+  box-sizing: border-box;
+}
+
+.item-count-label {
+  font-size: 0.9rem;
+  opacity: 0.65;
+}
+
+.sort-wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--card-bg);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 8px 16px;
+  border-radius: 30px;
+  font-size: 0.9rem;
+  transition: 0.2s;
+}
+
+body.light-theme .sort-wrapper {
+  border: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.sort-wrapper:hover {
+  border-color: #f1641e;
+}
+
+.sort-wrapper label {
+  opacity: 0.7;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+#sortSelect {
+  background: transparent;
+  color: var(--text-color);
+  border: none;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  outline: none;
+  padding-right: 4px;
+}
+
+#sortSelect option {
+  background: var(--dropdown-bg);
+  color: var(--text-color);
+}
+
 /* ================= PRODUCTS GRID ================= */
 .products {
   display:grid;
   grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
   gap:24px;
-  padding:40px;
+  padding:24px 40px 40px 40px;
   max-width:1400px;
   margin: auto;
   width: 100%;
@@ -407,8 +466,6 @@ body.light-theme .product-card {
   transform: scale(1.2);
 }
 
-
-  
 .product-info {
   padding: 18px;
   display: flex;
@@ -687,6 +744,11 @@ body.light-theme #checkoutModal input {
   0% { transform: rotate(0deg); }
   100% { transform: rotate(360deg); }
 }
+
+@media (max-width: 600px) {
+  .catalog-toolbar { padding: 0 20px; }
+  .products { padding: 20px; }
+}
 </style>
 </head>
 
@@ -801,6 +863,19 @@ body.light-theme #checkoutModal input {
   </button>
 </section>
 
+<div class="catalog-toolbar" id="catalogToolbar">
+  <span class="item-count-label" id="itemCountLabel"></span>
+  <div class="sort-wrapper">
+    <label for="sortSelect">Sort by:</label>
+    <select id="sortSelect" onchange="applySortAndFilter()">
+      <option value="recent" selected>Most Recent</option>
+      <option value="featured">Featured</option>
+      <option value="price-asc">Lowest Price</option>
+      <option value="price-desc">Highest Price</option>
+    </select>
+  </div>
+</div>
+
 <section class="products" id="productsContainer">
   <div style="grid-column: 1/-1; text-align: center; padding: 50px;">
     <span class="spinner" style="border-top-color: #f1641e; width: 32px; height: 32px;"></span>
@@ -843,12 +918,22 @@ let cart = [];
 /* ================= FETCH DYNAMIC CATALOG ================= */
 document.addEventListener("DOMContentLoaded", () => {
   const container = document.getElementById("productsContainer");
+
+  // Restore saved category tab before rendering
+  const savedFilter = sessionStorage.getItem("activeFilter");
+  if (savedFilter) {
+    const targetBtn = document.querySelector(`.filter-btn[data-filter="${savedFilter}"]`);
+    if (targetBtn) {
+      document.querySelectorAll(".filter-btn").forEach(btn => btn.classList.remove("active"));
+      targetBtn.classList.add("active");
+    }
+  }
   
   const cachedCatalog = localStorage.getItem("reliatech_catalog");
   if (cachedCatalog) {
     try {
       catalogItems = JSON.parse(cachedCatalog);
-      renderCatalog(catalogItems); 
+      applySortAndFilter();
     } catch(e) {
       console.error("Local storage lookup bypassed:", e);
     }
@@ -859,7 +944,7 @@ document.addEventListener("DOMContentLoaded", () => {
     .then(data => {
       if (JSON.stringify(catalogItems) !== JSON.stringify(data)) {
         catalogItems = data;
-        renderCatalog(catalogItems);
+        applySortAndFilter();
       }
       localStorage.setItem("reliatech_catalog", JSON.stringify(data));
     })
@@ -903,7 +988,8 @@ function renderCatalog(items) {
 
     if (hasVariants) {
       const variantList = item.Variants.split(",").map(v => v.trim()).filter(Boolean);
-      variantOptionsHTML = `<select class="variant" onchange="updateCardPrice(this)">`;      variantOptionsHTML += `<option value="" data-price="${item.Price}">Select an option</option>`;
+      variantOptionsHTML = `<select class="variant" onchange="updateCardPrice(this)">`;
+      variantOptionsHTML += `<option value="" data-price="${item.Price}">Select an option</option>`;
       variantList.forEach(entry => {
         const [vName, vPrice] = entry.split(":").map(s => s.trim());
         const priceVal = vPrice || item.Price;
@@ -951,13 +1037,6 @@ function renderCatalog(items) {
   });
 
   initLightbox();
-
-  // Restore previously selected category tab if the user refreshed the page
-  const savedFilter = sessionStorage.getItem("activeFilter");
-  if (savedFilter && savedFilter !== "all") {
-    const targetBtn = document.querySelector(`.filter-btn[data-filter="${savedFilter}"]`);
-    if (targetBtn) targetBtn.click();
-  }
 }
 
 function updateCardPrice(selectEl) {
@@ -1007,53 +1086,68 @@ function updateCardPrice(selectEl) {
 }
   
 /* ================= CAROUSEL IMAGE CYCLER ================= */
-// Handles clicking the previous (-1) or next (+1) buttons on a product card
 function stepImg(btn, dir) {
-  const wrap = btn.parentElement;                        // Grab the .card-carousel container
-  const imgs = JSON.parse(wrap.dataset.images);          // Parse the stored array of image URLs
+  const wrap = btn.parentElement;
+  const imgs = JSON.parse(wrap.dataset.images);
   
-  // Calculate the next image index, looping cleanly at both ends
   let idx = (parseInt(wrap.dataset.idx) + dir + imgs.length) % imgs.length;
   
-  wrap.dataset.idx = idx;                                // Save the new active index
-  wrap.querySelector("img").src = imgs[idx];             // Swap the visible image source
+  wrap.dataset.idx = idx;
+  wrap.querySelector("img").src = imgs[idx];
   
-  // Move the orange highlight dot to match the active image
   wrap.querySelectorAll(".carousel-dots span").forEach((dot, i) => {
     dot.classList.toggle("active", i === idx);
   });
 }
 
-  
-/* ================= FILTER & TOGGLE ENGINE ================= */
+/* ================= FILTER, SORT & TOGGLE ENGINE ================= */
+function applySortAndFilter() {
+  const activeBtn = document.querySelector(".filter-btn.active");
+  const filter = activeBtn ? activeBtn.dataset.filter : "all";
+  const sortMode = document.getElementById("sortSelect").value;
+
+  const customSection = document.getElementById("customRequestSection");
+  const productsContainer = document.getElementById("productsContainer");
+  const toolbar = document.getElementById("catalogToolbar");
+
+  if (filter === "custom-request") {
+    customSection.style.display = "block";
+    productsContainer.style.display = "none";
+    toolbar.style.display = "none";
+    return;
+  }
+
+  customSection.style.display = "none";
+  productsContainer.style.display = "grid";
+  toolbar.style.display = "flex";
+
+  // 1. Filter by selected category
+  let list = catalogItems.filter(item => {
+    const categories = (item.Category || "").split(",").map(c => c.trim().toLowerCase());
+    return filter === "all" || categories.includes(filter.toLowerCase());
+  });
+
+  // 2. Sort filtered list (Sheet order is oldest -> newest, so reverse() = Most Recent)
+  if (sortMode === "recent") {
+    list = [...list].reverse();
+  } else if (sortMode === "price-asc") {
+    list = [...list].sort((a, b) => parseFloat(a.Price || 0) - parseFloat(b.Price || 0));
+  } else if (sortMode === "price-desc") {
+    list = [...list].sort((a, b) => parseFloat(b.Price || 0) - parseFloat(a.Price || 0));
+  }
+  // "featured" keeps your exact top-to-bottom Google Sheet order
+
+  document.getElementById("itemCountLabel").textContent = `${list.length} item${list.length === 1 ? "" : "s"}`;
+  renderCatalog(list);
+}
+
 const filterButtons = document.querySelectorAll(".filter-btn");
 filterButtons.forEach(button => {
   button.addEventListener("click", () => {
     filterButtons.forEach(btn => btn.classList.remove("active"));
     button.classList.add("active");
-    
-    const filter = button.dataset.filter;
-    sessionStorage.setItem("activeFilter", filter); // Remember selected tab on refresh
-    const cards = document.querySelectorAll(".product-card");
-    const customSection = document.getElementById("customRequestSection");
-    const productsContainer = document.getElementById("productsContainer");
-    
-    if (filter === "custom-request") {
-      customSection.style.display = "block";
-      productsContainer.style.display = "none";
-    } else {
-      customSection.style.display = "none";
-      productsContainer.style.display = "grid"; 
-      
-      cards.forEach(card => {
-        const categories = (card.dataset.category || "").split(",").map(c => c.trim().toLowerCase());
-        if (filter === "all" || categories.includes(filter.toLowerCase())) {
-          card.style.display = ""; 
-        } else {
-          card.style.display = "none";
-        }
-      });
-    }
+    sessionStorage.setItem("activeFilter", button.dataset.filter);
+    applySortAndFilter();
   });
 });
   

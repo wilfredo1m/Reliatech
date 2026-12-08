@@ -41,7 +41,7 @@ body {
 header {
   background:var(--header-bg);
   color:var(--text-color);
-  padding: 0.5rem 1rem;     /* ➔ Slimmed down vertical padding from 1rem to 0.5rem */
+  padding: 0.5rem 1rem;
   position:sticky;
   top:0;
   z-index:1000;
@@ -64,11 +64,11 @@ body.light-theme header {
 .header-left {
   display:flex;
   align-items:center;
-  gap:15px;                 /* ➔ Aligned perfectly next to the left logo */
+  gap:15px;
 }
 
 .logo-link img {
-  height: 40px;             /* ➔ Reduced height from 55px to 40px for a more compact, pro feel */
+  height: 40px;
   display:block;
 }
 
@@ -101,14 +101,14 @@ body.light-theme .dropdown-trigger {
 .master-dropdown-content {
   display:none;
   position:absolute;
-  top: 100%;               /* ➔ Change from 110% to 100% to close the hover gap */
+  top: 100%;
   left:0;
   background:var(--dropdown-bg);
   min-width:220px;
   border-radius:12px;
   box-shadow:0 8px 24px rgba(0,0,0,0.4);
   z-index:2000;
-  padding: 12px 0 8px 0;   /* ➔ Added slightly more top padding for visual breathing room */
+  padding: 12px 0 8px 0;
   border:1px solid rgba(255,255,255,0.05);
 }
 
@@ -157,7 +157,6 @@ body.light-theme .dropdown-divider {
   gap:12px;
 }
 
-/* INLINE ETSY CART LAYOUT */
 .header-cart-btn {
   display:flex;
   align-items:center;
@@ -287,8 +286,8 @@ body.light-theme .header-cart-btn {
   max-width: fit-content;
   margin: 25px auto;
   border-radius: 40px;
-  background: rgba(255, 255, 255, 0.03);   /* Sleek glass element container */
-  backdrop-filter: blur(10px);            /* Blurs elements rolling beneath it */
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border: 1px solid rgba(255, 255, 255, 0.05);
 }
@@ -300,7 +299,7 @@ body.light-theme .filter-bar {
 
 /* ================= PILL FILTER BUTTONS ================= */
 .filter-btn {
-  background: transparent;                /* Blends naturally into the container */
+  background: transparent;
   color: var(--text-color);
   border: none;
   border-radius: 30px;
@@ -321,7 +320,7 @@ body.light-theme .filter-btn:hover {
 }
 
 .filter-btn.active {
-  background: #fff;                       /* High-contrast solid mask indicator */
+  background: #fff;
   color: #000;
   box-shadow: 0 4px 12px rgba(255, 255, 255, 0.25);
 }
@@ -332,7 +331,6 @@ body.light-theme .filter-btn.active {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
-/* Special styling override to make your Custom Request button pop elegantly */
 .filter-btn[data-filter="custom-request"] {
   border: 1px solid rgba(241, 100, 30, 0.4) !important;
   color: #f1641e !important;
@@ -418,10 +416,10 @@ body.light-theme .sort-wrapper {
 /* ================= PREMIUM PRODUCT CARD OVERHAUL ================= */
 .product-card {
   background: var(--card-bg);
-  border-radius: 20px;                     /* Softer, more modern corners */
+  border-radius: 20px;
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.05);
-  transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1); /* Apple-smooth transition curve */
+  transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
   display: flex;
   flex-direction: column;
@@ -433,14 +431,14 @@ body.light-theme .product-card {
 }
 
 .product-card:hover {
-  transform: translateY(-6px);             /* Slightly cleaner elevation lift */
-  border-color: rgba(241, 100, 30, 0.3);   /* Subtle color glow matches your accent orange */
+  transform: translateY(-6px);
+  border-color: rgba(241, 100, 30, 0.3);
   box-shadow: 0 20px 38px rgba(0, 0, 0, 0.4);
 }
 
 .product-card img {
   width: 100%;
-  height: 280px;                           /* Slightly tighter crop focuses eyes on product info */
+  height: 280px;
   object-fit: cover;
   display: block;
   cursor: zoom-in;
@@ -448,7 +446,7 @@ body.light-theme .product-card {
 }
 
 .product-card:hover img {
-  transform: scale(1.04);                  /* Smoother zoom action */
+  transform: scale(1.04);
 }
 
 /* ================= COMING SOON IMAGE PLACEHOLDER ================= */
@@ -493,13 +491,11 @@ body.light-theme .img-placeholder {
 }
 
 /* ================= MULTI-IMAGE CARD CAROUSEL ================= */
-/* Container holding the product photo, arrow buttons, and indicator dots */
 .card-carousel {
   position: relative;
   overflow: hidden;
 }
 
-/* Left & right arrow buttons (hidden until user hovers over the product card) */
 .carousel-btn {
   position: absolute;
   top: 50%;
@@ -517,7 +513,6 @@ body.light-theme .img-placeholder {
   transition: 0.2s;
 }
 
-/* Reveal arrows when hovering anywhere on the card */
 .product-card:hover .carousel-btn {
   opacity: 1;
 }
@@ -525,7 +520,6 @@ body.light-theme .img-placeholder {
 .carousel-btn.prev { left: 8px; }
 .carousel-btn.next { right: 8px; }
 
-/* Bottom dot bar showing how many photos an item has */
 .carousel-dots {
   position: absolute;
   bottom: 8px;
@@ -536,7 +530,6 @@ body.light-theme .img-placeholder {
   z-index: 2;
 }
 
-/* Individual inactive dots */
 .carousel-dots span {
   width: 6px;
   height: 6px;
@@ -544,7 +537,6 @@ body.light-theme .img-placeholder {
   background: rgba(255, 255, 255, 0.45);
 }
 
-/* Active dot highlighted in brand orange */
 .carousel-dots span.active {
   background: #f1641e;
   transform: scale(1.2);
@@ -554,7 +546,7 @@ body.light-theme .img-placeholder {
   padding: 18px;
   display: flex;
   flex-direction: column;
-  flex-grow: 1;                            /* Keeps elements structurally locked */
+  flex-grow: 1;
 }
 
 /* ================= TYPOGRAPHY & PRICE POLISH ================= */
@@ -562,13 +554,13 @@ body.light-theme .img-placeholder {
   margin: 0;
   font-size: 1.3rem;
   font-weight: 600;
-  letter-spacing: -0.02em;                /* Sleek, tightened typography tracking */
+  letter-spacing: -0.02em;
 }
 
 .price {
   color: #f1641e;
   font-size: 1.6rem;
-  font-weight: 800;                       /* Extra bold stance for pricing metrics */
+  font-weight: 800;
   margin-top: 6px;
   letter-spacing: -0.03em;
 }
@@ -578,7 +570,7 @@ body.light-theme .img-placeholder {
   opacity: 0.85;
   line-height: 1.5;
   margin-top: 10px;
-  flex-grow: 1;                           /* Preserves uniform description alignment */
+  flex-grow: 1;
 }
 
 /* ================= CONTROLS ================= */
@@ -652,14 +644,13 @@ body.light-theme .order-btn {
   font-size: 0.95rem;
 }
 
-/* ================= MODERN TEXT INPUTS & INPUT GLOWS ================= */
 .custom-form-group input, 
 .custom-form-group select, 
 .custom-form-group textarea,
 #checkoutModal input {
   width: 100%;
   padding: 12px 16px;
-  border-radius: 12px;                    /* Cleaner, softer edge structure */
+  border-radius: 12px;
   border: 1px solid rgba(255, 255, 255, 0.08);
   background: rgba(255, 255, 255, 0.04);
   color: #fff;
@@ -682,15 +673,178 @@ body.light-theme #checkoutModal input {
   height: 100px;
 }
 
-/* Interactive focus glow state when clicking fields */
 .custom-form-group input:focus, 
 .custom-form-group select:focus, 
 .custom-form-group textarea:focus,
 #checkoutModal input:focus {
   outline: none;
-  border-color: #f1641e;                  /* Transitions border to theme orange */
+  border-color: #f1641e;
   background: rgba(241, 100, 30, 0.02);
-  box-shadow: 0 0 12px rgba(241, 100, 30, 0.25); /* Gorgeous glowing ambient backdrop halo */
+  box-shadow: 0 0 12px rgba(241, 100, 30, 0.25);
+}
+
+/* ================= INVOICE-STYLE ORDER CONFIRMATION MODAL ================= */
+.invoice-modal-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.82);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 100002;
+  justify-content: center;
+  align-items: center;
+  padding: 18px;
+  overflow-y: auto;
+}
+
+.invoice-modal-backdrop.show {
+  display: flex;
+}
+
+.invoice-sheet {
+  background: #ffffff;
+  color: #111111;
+  max-width: 620px;
+  width: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+  animation: modalPopIn 0.25s cubic-bezier(0.165, 0.84, 0.44, 1);
+  margin: auto;
+}
+
+.invoice-header {
+  background: #111111;
+  padding: 22px 24px;
+  border-bottom: 4px solid #f1641e;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.invoice-header h2 {
+  margin: 0;
+  color: #f1641e;
+  font-size: 1.3rem;
+}
+
+.invoice-header .order-id-line {
+  margin: 6px 0 0 0;
+  color: #cccccc;
+  font-size: 0.85rem;
+}
+
+.invoice-body {
+  padding: 22px 24px 26px 24px;
+}
+
+.invoice-section-title {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #555555;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.invoice-customer-details p {
+  margin: 3px 0;
+  font-size: 0.9rem;
+  color: #111111;
+}
+
+.invoice-email-notice {
+  background: #eef7f1;
+  border-left: 4px solid #28a745;
+  border-radius: 6px;
+  padding: 12px 14px;
+  margin: 16px 0 12px 0;
+  color: #155724;
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.invoice-production-notice {
+  background: #fdf3ec;
+  border-left: 4px solid #f1641e;
+  border-radius: 6px;
+  padding: 12px 14px;
+  margin: 12px 0 18px 0;
+  color: #7c330d;
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.invoice-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.invoice-table th {
+  background: #f3f3f3;
+  text-align: left;
+  font-size: 0.74rem;
+  color: #555555;
+  text-transform: uppercase;
+  padding: 9px 10px;
+}
+
+.invoice-table td {
+  padding: 11px 10px;
+  border-bottom: 1px solid #eeeeee;
+  font-size: 0.9rem;
+  vertical-align: middle;
+}
+
+.invoice-thumb {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+}
+
+.invoice-thumb-fallback {
+  width: 48px;
+  height: 48px;
+  background: #eeeeee;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+}
+
+.invoice-total-row {
+  text-align: right;
+  margin-top: 16px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #111111;
+}
+
+.invoice-total-row span {
+  color: #1e9e49;
+}
+
+.invoice-done-btn {
+  margin-top: 20px;
+  width: 100%;
+  padding: 13px;
+  background: #f1641e;
+  color: #ffffff;
+  border: none;
+  border-radius: 30px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.invoice-done-btn:hover {
+  background: #d95312;
 }
 
 /* ================= CUSTOM REQUEST SUCCESS POPUP MODAL ================= */
@@ -760,11 +914,11 @@ body.light-theme #checkoutModal input {
   right: -360px;
   width: 340px;
   height: 100%;
-  background: rgba(17, 17, 17, 0.75);     /* Semi-transparent blur baseline */
-  backdrop-filter: blur(20px);            /* Deep premium software blur */
+  background: rgba(17, 17, 17, 0.75);
+  backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   padding: 24px;
-  transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1); /* Apple-smooth glide */
+  transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
   z-index: 9999;
   overflow-y: auto;
   color: #fff;
@@ -773,7 +927,6 @@ body.light-theme #checkoutModal input {
   box-sizing: border-box;
 }
 
-/* Switches to hardware accelerated translate for zero-lag mobile transitions */
 .cart-drawer.open { 
   transform: translateX(-360px); 
 }
@@ -793,7 +946,6 @@ body.light-theme #checkoutModal input {
 }
 .remove:hover { opacity: 0.8; }
 
-/* COMPACT GLOWING QUANTITY PILLS */
 .qty-controls {
   display: flex;
   gap: 4px;
@@ -882,6 +1034,7 @@ body.light-theme #checkoutModal input {
 @media (max-width: 600px) {
   .catalog-toolbar { padding: 0 20px; }
   .products { padding: 20px; }
+  .invoice-header, .invoice-body { padding: 18px; }
 }
 </style>
 </head>
@@ -892,12 +1045,10 @@ body.light-theme #checkoutModal input {
 <header>
   <div class="header-container">
     <div class="header-left">
-      <!-- Logo sits exactly top-left now -->
       <a href="index.html" class="logo-link">
         <img src="https://img1.wsimg.com/isteam/ip/882cb672-c9c5-4723-bab3-057ae57079f0/blob-f3ababb.png" alt="Reliatech Logo">
       </a>
       
-      <!-- Etsy Master Categories Replacement Dropdown -->
       <div class="master-dropdown">
         <div class="dropdown-trigger">Explore Services ☰</div>
         <div class="master-dropdown-content">
@@ -998,13 +1149,57 @@ body.light-theme #checkoutModal input {
   </button>
 </section>
 
+<!-- ================= INVOICE-STYLE ORDER CONFIRMATION MODAL ================= -->
+<div class="invoice-modal-backdrop" id="orderConfirmationModal">
+  <div class="invoice-sheet">
+    <div class="invoice-header">
+      <div>
+        <h2>Reliatech 3D Prints &mdash; Order Confirmation</h2>
+        <p class="order-id-line">Order ID: <strong style="color:#ffffff;" id="confOrderId">ORD-000000</strong></p>
+      </div>
+      <span style="background:#28a745; color:#fff; font-size:0.75rem; font-weight:bold; padding:4px 10px; border-radius:20px; white-space:nowrap;">&#10004; Submitted</span>
+    </div>
+
+    <div class="invoice-body">
+      <div class="invoice-section-title">Customer Details</div>
+      <div class="invoice-customer-details" id="confCustomerDetails"></div>
+
+      <div class="invoice-email-notice">
+        <strong>&#128231; Invoice Sent to Your Email:</strong> Please check your inbox (<span id="confCustomerEmail" style="font-weight:bold;"></span>) for a copy of your invoice. If you don't see it within a few minutes, please check your <strong>Spam / Junk</strong> folder.
+      </div>
+
+      <div class="invoice-production-notice">
+        Thank you for your order! All items are custom printed and made to order. Please allow 2&ndash;14 business days for production, depending on your order size. We will reach out as soon as your items are ready for pickup.
+      </div>
+
+      <table class="invoice-table">
+        <thead>
+          <tr>
+            <th style="width:56px;">Photo</th>
+            <th>Item &amp; Color</th>
+            <th>Qty</th>
+            <th style="text-align:right;">Subtotal</th>
+          </tr>
+        </thead>
+        <tbody id="confItemsBody"></tbody>
+      </table>
+
+      <div class="invoice-total-row">
+        Total Paid / Due: <span id="confTotal">$0.00</span>
+      </div>
+
+      <button class="invoice-done-btn" onclick="closeOrderConfirmation()">Continue Shopping</button>
+    </div>
+  </div>
+</div>
+
 <!-- ================= CUSTOM REQUEST CONFIRMATION MODAL ================= -->
 <div class="success-modal-backdrop" id="customSuccessModal">
   <div class="success-modal-card">
-    <div class="success-modal-icon">✔</div>
+    <div class="success-modal-icon">&#10004;</div>
     <h3 style="margin:0 0 10px 0; font-size:1.35rem; color:#f1641e;">Quote Request Submitted!</h3>
     <p style="margin:0 0 22px 0; font-size:0.95rem; opacity:0.85; line-height:1.5;">
-      We received your custom print details and sent a confirmation to your email. We'll reach out shortly with your quote!
+      We received your custom print details and sent a confirmation to your email (check your <strong>Spam / Junk</strong> folder if you don't see it). We'll reach out shortly with your quote!
     </p>
     <button onclick="closeCustomSuccessModal()" style="width:100%; padding:12px; background:#f1641e; color:#fff; border:none; border-radius:30px; font-weight:bold; font-size:0.95rem; cursor:pointer;">
       Back to All Products
@@ -1086,7 +1281,6 @@ function handleImgError(imgEl) {
 document.addEventListener("DOMContentLoaded", () => {
   const container = document.getElementById("productsContainer");
 
-  // Restore saved category tab before rendering
   const savedFilter = sessionStorage.getItem("activeFilter");
   if (savedFilter) {
     const targetBtn = document.querySelector(`.filter-btn[data-filter="${savedFilter}"]`);
@@ -1185,13 +1379,11 @@ function renderCatalog(items) {
     card.className = "product-card";
     card.dataset.category = item.Category;
 
-    // Split comma-separated image paths from the Catalog sheet into a clean array
     const rawImg = item.Image ? item.Image.toString().trim() : "";
     const images = (rawImg && rawImg.toLowerCase() !== "n/a")
       ? rawImg.split(",").map(s => s.trim()).filter(Boolean)
       : [];
 
-    // Store full image list in data-all-images and active subset in data-images
     card.innerHTML = `
       <div class="card-carousel" data-all-images='${JSON.stringify(images)}' data-images='${JSON.stringify(images)}' data-idx="0" data-name="${escapeHtml(item.Name)}">
         ${buildCarouselHTML(images, item.Name)}
@@ -1221,12 +1413,10 @@ function updateCardPrice(selectEl) {
   const selectedOpt = selectEl.options[selectEl.selectedIndex];
   const newPrice = selectedOpt.dataset.price;
 
-  // 1. Update Price
   if (newPrice) {
     card.querySelector(".price").textContent = `$${newPrice}`;
   }
 
-  // 2. Filter Carousel Images strictly to the selected variant (or restore all if blank)
   const wrap = card.querySelector(".card-carousel");
   const allImgs = wrap ? JSON.parse(wrap.dataset.allImages || "[]") : [];
   if (!wrap || allImgs.length === 0) return;
@@ -1238,13 +1428,11 @@ function updateCardPrice(selectEl) {
     const cleanFull = variantName.replace(/[\s\-_]+/g, "");
     const cleanBase = variantName.split(/[\-\(]/)[0].trim().replace(/[\s\-_]+/g, "");
 
-    // Pass 1: Match all photos containing the full variant name (e.g., "Mickey-Head" -> Front & Back)
     let matches = allImgs.filter(path => {
       const fileName = path.split("/").pop().split(".")[0].toLowerCase().replace(/[\s\-_]+/g, "");
       return fileName.includes(cleanFull);
     });
 
-    // Pass 2: Base name fallback if no full matches exist
     if (matches.length === 0 && cleanBase) {
       matches = allImgs.filter(path => {
         const fileName = path.split("/").pop().split(".")[0].toLowerCase().replace(/[\s\-_]+/g, "");
@@ -1252,7 +1440,6 @@ function updateCardPrice(selectEl) {
       });
     }
 
-    // Lock carousel to matching photos (or default to first photo if none match yet)
     filteredImgs = matches.length > 0 ? matches : [allImgs[0]];
   }
 
@@ -1298,13 +1485,11 @@ function applySortAndFilter() {
   productsContainer.style.display = "grid";
   toolbar.style.display = "flex";
 
-  // 1. Filter by selected category
   let list = catalogItems.filter(item => {
     const categories = (item.Category || "").split(",").map(c => c.trim().toLowerCase());
     return filter === "all" || categories.includes(filter.toLowerCase());
   });
 
-  // 2. Sort filtered list (Sheet order is oldest -> newest, so reverse() = Most Recent)
   if (sortMode === "recent") {
     list = [...list].reverse();
   } else if (sortMode === "price-asc") {
@@ -1312,7 +1497,6 @@ function applySortAndFilter() {
   } else if (sortMode === "price-desc") {
     list = [...list].sort((a, b) => parseFloat(b.Price || 0) - parseFloat(a.Price || 0));
   }
-  // "featured" keeps your exact top-to-bottom Google Sheet order
 
   document.getElementById("itemCountLabel").textContent = `${list.length} item${list.length === 1 ? "" : "s"}`;
   renderCatalog(list);
@@ -1422,11 +1606,8 @@ function addToCart(name, price, imgPath, buttonEl) {
     ? parseFloat(variantSelect.options[variantSelect.selectedIndex].dataset.price)
     : +price;
 
-  // Grab whichever image is currently active in the card carousel (if one exists)
   const cardImg = buttonEl.closest(".product-card").querySelector(".card-carousel img");
   const activeImgPath = cardImg ? cardImg.getAttribute("src") : imgPath;
-
-  // Convert relative paths like "Images/pic.webp" into full web URLs for email clients
   const fullImgUrl = activeImgPath ? new URL(activeImgPath, window.location.origin).href : "";
 
   const existingItem = cart.find(item => item.name === finalName && item.color === color);
@@ -1485,7 +1666,7 @@ function inc(i) { cart[i].qty++; updateCartUI(); }
 function dec(i) { if(cart[i].qty > 1){ cart[i].qty--; updateCartUI(); } }
 function removeItem(i) { cart.splice(i, 1); updateCartUI(); }
 
-/* ================= NORMAL ORDER CHECKOUT ================= */
+/* ================= NORMAL ORDER CHECKOUT & INVOICE CONFIRMATION ================= */
 function openCheckout(){
   if(cart.length === 0) { alert("Your cart is empty!"); return; }
   document.getElementById("checkoutModal").style.display = "flex";
@@ -1493,6 +1674,45 @@ function openCheckout(){
 
 function closeCheckout(){
   document.getElementById("checkoutModal").style.display = "none";
+}
+
+function showOrderConfirmation(orderId, orderData) {
+  document.getElementById("confOrderId").textContent = orderId || ("ORD-" + Date.now());
+  document.getElementById("confCustomerEmail").textContent = orderData.email;
+
+  document.getElementById("confCustomerDetails").innerHTML = `
+    <p><strong>Name:</strong> ${escapeHtml(orderData.name)}</p>
+    <p><strong>Email:</strong> ${escapeHtml(orderData.email)}</p>
+    <p><strong>Phone:</strong> ${escapeHtml(orderData.phone)}</p>
+  `;
+
+  const tbody = document.getElementById("confItemsBody");
+  tbody.innerHTML = orderData.items.map(item => {
+    const subtotal = (Number(item.price) * Number(item.qty)).toFixed(2);
+    const thumbHTML = item.image
+      ? `<img src="${escapeHtml(item.image)}" alt="" class="invoice-thumb">`
+      : `<div class="invoice-thumb-fallback">&#128424;</div>`;
+
+    return `
+      <tr>
+        <td>${thumbHTML}</td>
+        <td>
+          <div style="font-weight:700; color:#111111;">${escapeHtml(item.name)}</div>
+          <div style="color:#666666; font-size:0.82rem; margin-top:2px;">Color: ${escapeHtml(item.color || "N/A")}</div>
+        </td>
+        <td>${item.qty}x</td>
+        <td style="text-align:right; font-weight:700;">$${subtotal}</td>
+      </tr>
+    `;
+  }).join("");
+
+  document.getElementById("confTotal").textContent = `$${Number(orderData.total).toFixed(2)}`;
+  document.getElementById("orderConfirmationModal").classList.add("show");
+}
+
+function closeOrderConfirmation() {
+  document.getElementById("orderConfirmationModal").classList.remove("show");
+  switchToAllProducts();
 }
 
 function submitOrder(){
@@ -1513,11 +1733,11 @@ function submitOrder(){
   status.style.color = "#ccc";
   status.innerText = "Submitting your order...";
 
-  const order = {
+  const orderSnapshot = {
     name,
     email,
     phone,
-    items: cart,
+    items: cart.map(item => ({ ...item })),
     total: cart.reduce((sum, i) => sum + i.price * i.qty, 0)
   };
 
@@ -1526,17 +1746,16 @@ function submitOrder(){
 
   fetch(API_URL, {
     method: "POST",
-    body: JSON.stringify(order)
+    body: JSON.stringify(orderSnapshot)
   })
   .then(res => res.json())
   .then(data => {
     if(data.success) {
-      status.style.color = "lightgreen";
-      status.innerText = "✔ Order received!";
       successSound.play().catch(() => {});
 
       btn.innerHTML = "Submit Order";
       btn.disabled = false;
+      status.innerText = "";
 
       cart = [];
       updateCartUI();
@@ -1545,10 +1764,8 @@ function submitOrder(){
       document.getElementById("custEmail").value = "";
       document.getElementById("custPhone").value = "";
 
-      setTimeout(() => {
-        closeCheckout();
-        status.innerText = "";
-      }, 1200);
+      closeCheckout();
+      showOrderConfirmation(data.orderId, orderSnapshot);
     } else {
       throw new Error(data.error || "Server rejected transaction processing.");
     }
@@ -1620,7 +1837,6 @@ function submitCustomRequest() {
       document.getElementById("customCustEmail").value = "";
       document.getElementById("customCustPhone").value = "";
 
-      // Show confirmation popup & auto-return to All Products
       document.getElementById("customSuccessModal").classList.add("show");
       customSuccessTimer = setTimeout(closeCustomSuccessModal, 3500);
     } else {
@@ -1638,7 +1854,12 @@ function submitCustomRequest() {
 
 /* ================= ESCAPE UTILITIES ================= */
 function escapeHtml(str) {
-  return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
 }
 </script>
 

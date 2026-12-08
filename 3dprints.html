@@ -693,6 +693,56 @@ body.light-theme #checkoutModal input {
   box-shadow: 0 0 12px rgba(241, 100, 30, 0.25); /* Gorgeous glowing ambient backdrop halo */
 }
 
+/* ================= CUSTOM REQUEST SUCCESS POPUP MODAL ================= */
+.success-modal-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 100001;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.success-modal-backdrop.show {
+  display: flex;
+}
+
+.success-modal-card {
+  background: var(--card-bg);
+  color: var(--text-color);
+  border: 1px solid rgba(241, 100, 30, 0.4);
+  border-radius: 20px;
+  padding: 32px 28px;
+  max-width: 380px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+  animation: modalPopIn 0.25s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+@keyframes modalPopIn {
+  from { opacity: 0; transform: scale(0.92); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.success-modal-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgba(40, 167, 69, 0.16);
+  color: #28a745;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.7rem;
+  font-weight: bold;
+  margin: 0 auto 16px auto;
+}
+
 /* ================= OVERLAYS & GLASSMORPHIC MODALS ================= */
 .overlay {
   position:fixed;
@@ -948,6 +998,20 @@ body.light-theme #checkoutModal input {
   </button>
 </section>
 
+<!-- ================= CUSTOM REQUEST CONFIRMATION MODAL ================= -->
+<div class="success-modal-backdrop" id="customSuccessModal">
+  <div class="success-modal-card">
+    <div class="success-modal-icon">✔</div>
+    <h3 style="margin:0 0 10px 0; font-size:1.35rem; color:#f1641e;">Quote Request Submitted!</h3>
+    <p style="margin:0 0 22px 0; font-size:0.95rem; opacity:0.85; line-height:1.5;">
+      We received your custom print details and sent a confirmation to your email. We'll reach out shortly with your quote!
+    </p>
+    <button onclick="closeCustomSuccessModal()" style="width:100%; padding:12px; background:#f1641e; color:#fff; border:none; border-radius:30px; font-weight:bold; font-size:0.95rem; cursor:pointer;">
+      Back to All Products
+    </button>
+  </div>
+</div>
+
 <div class="catalog-toolbar" id="catalogToolbar">
   <span class="item-count-label" id="itemCountLabel"></span>
   <div class="sort-wrapper">
@@ -999,6 +1063,7 @@ const API_URL = "https://script.google.com/macros/s/AKfycbzE3ClMRXPtySMu-NoTJsVe
 
 let catalogItems = [];
 let cart = [];
+let customSuccessTimer = null;
 
 const PLACEHOLDER_HTML = `
   <div class="img-placeholder">
@@ -1262,6 +1327,24 @@ filterButtons.forEach(button => {
     applySortAndFilter();
   });
 });
+
+function switchToAllProducts() {
+  filterButtons.forEach(btn => btn.classList.remove("active"));
+  const allBtn = document.querySelector('.filter-btn[data-filter="all"]');
+  if (allBtn) allBtn.classList.add("active");
+  sessionStorage.setItem("activeFilter", "all");
+  applySortAndFilter();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function closeCustomSuccessModal() {
+  if (customSuccessTimer) {
+    clearTimeout(customSuccessTimer);
+    customSuccessTimer = null;
+  }
+  document.getElementById("customSuccessModal").classList.remove("show");
+  switchToAllProducts();
+}
   
 /* ================= THEME TOGGLE ================= */
 document.getElementById("themeToggle").addEventListener("click", () => {
@@ -1523,12 +1606,11 @@ function submitCustomRequest() {
   .then(res => res.json())
   .then(data => {
     if (data.success) {
-      status.style.color = "lightgreen";
-      status.innerText = `✔ Quote Request Submitted Successfully!`;
       successSound.play().catch(() => {});
 
       btn.innerHTML = "Submit Custom Quote Request";
       btn.disabled = false;
+      status.innerText = "";
 
       document.getElementById("customProjectName").value = "";
       document.getElementById("customFileUrl").value = "";
@@ -1538,7 +1620,9 @@ function submitCustomRequest() {
       document.getElementById("customCustEmail").value = "";
       document.getElementById("customCustPhone").value = "";
 
-      setTimeout(() => { status.innerText = ""; }, 5000);
+      // Show confirmation popup & auto-return to All Products
+      document.getElementById("customSuccessModal").classList.add("show");
+      customSuccessTimer = setTimeout(closeCustomSuccessModal, 3500);
     } else {
       throw new Error(data.error || "Server rejected request.");
     }

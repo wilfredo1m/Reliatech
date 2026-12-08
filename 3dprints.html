@@ -1018,6 +1018,22 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 });
 
+/* ================= CAROUSEL RENDER HELPER ================= */
+function buildCarouselHTML(images, altText) {
+  if (!images || images.length === 0) return PLACEHOLDER_HTML;
+  const hasMulti = images.length > 1;
+  const dotsHTML = hasMulti
+    ? `<div class="carousel-dots">${images.map((_, idx) => `<span class="${idx === 0 ? 'active' : ''}"></span>`).join("")}</div>`
+    : "";
+
+  return `
+    ${hasMulti ? `<button class="carousel-btn prev" onclick="stepImg(this, -1)">‹</button>` : ""}
+    <img src="${images[0]}" loading="lazy" alt="${escapeHtml(altText)}" onerror="handleImgError(this)">
+    ${hasMulti ? `<button class="carousel-btn next" onclick="stepImg(this, 1)">›</button>` : ""}
+    ${dotsHTML}
+  `;
+}
+
 /* ================= DYNAMIC INVENTORY RENDER ENGINE ================= */
 function renderCatalog(items) {
   const container = document.getElementById("productsContainer");
@@ -1066,26 +1082,11 @@ function renderCatalog(items) {
     const images = (rawImg && rawImg.toLowerCase() !== "n/a")
       ? rawImg.split(",").map(s => s.trim()).filter(Boolean)
       : [];
-    
-    const hasImage = images.length > 0;
-    const hasMulti = images.length > 1;
-    const dotsHTML = hasMulti
-      ? `<div class="carousel-dots">${images.map((_, idx) => `<span class="${idx === 0 ? 'active' : ''}"></span>`).join("")}</div>`
-      : "";
 
-    const mediaHTML = hasImage
-      ? `
-        ${hasMulti ? `<button class="carousel-btn prev" onclick="stepImg(this, -1)">‹</button>` : ""}
-        <img src="${images[0]}" loading="lazy" alt="${escapeHtml(item.Name)}" onerror="handleImgError(this)">
-        ${hasMulti ? `<button class="carousel-btn next" onclick="stepImg(this, 1)">›</button>` : ""}
-        ${dotsHTML}
-      `
-      : PLACEHOLDER_HTML;
-
-    // Build the product card with the image carousel wrapper and data attributes for tracking
+    // Store full image list in data-all-images and active subset in data-images
     card.innerHTML = `
-      <div class="card-carousel" data-images='${JSON.stringify(images)}' data-idx="0">
-        ${mediaHTML}
+      <div class="card-carousel" data-all-images='${JSON.stringify(images)}' data-images='${JSON.stringify(images)}' data-idx="0" data-name="${escapeHtml(item.Name)}">
+        ${buildCarouselHTML(images, item.Name)}
       </div>
       <div class="product-info">
         <h3>${item.Name}</h3>
@@ -1117,42 +1118,40 @@ function updateCardPrice(selectEl) {
     card.querySelector(".price").textContent = `$${newPrice}`;
   }
 
-  // 2. Match Variant Name to Carousel Image (defaults to imgs[0] if no matching photo exists)
+  // 2. Filter Carousel Images strictly to the selected variant (or restore all if blank)
   const wrap = card.querySelector(".card-carousel");
-  const imgEl = wrap ? wrap.querySelector("img") : null;
-  const imgs = wrap ? JSON.parse(wrap.dataset.images || "[]") : [];
-  if (!imgEl || imgs.length === 0) return;
+  const allImgs = wrap ? JSON.parse(wrap.dataset.allImages || "[]") : [];
+  if (!wrap || allImgs.length === 0) return;
 
   const variantName = selectedOpt.value.toLowerCase().trim();
-  let matchIdx = 0;
+  let filteredImgs = allImgs;
 
   if (variantName) {
     const cleanFull = variantName.replace(/[\s\-_]+/g, "");
     const cleanBase = variantName.split(/[\-\(]/)[0].trim().replace(/[\s\-_]+/g, "");
 
-    // Pass 1: Exact full match (e.g. "loveballmedium" -> "Loveball-Medium.webp")
-    let foundIdx = imgs.findIndex(path => {
+    // Pass 1: Match all photos containing the full variant name (e.g., "Mickey-Head" -> Front & Back)
+    let matches = allImgs.filter(path => {
       const fileName = path.split("/").pop().split(".")[0].toLowerCase().replace(/[\s\-_]+/g, "");
       return fileName.includes(cleanFull);
     });
 
-    // Pass 2: Base name fallback (e.g. "greatballregular" -> "Greatball.webp")
-    if (foundIdx === -1 && cleanBase) {
-      foundIdx = imgs.findIndex(path => {
+    // Pass 2: Base name fallback if no full matches exist
+    if (matches.length === 0 && cleanBase) {
+      matches = allImgs.filter(path => {
         const fileName = path.split("/").pop().split(".")[0].toLowerCase().replace(/[\s\-_]+/g, "");
         return fileName.includes(cleanBase);
       });
     }
 
-    if (foundIdx !== -1) matchIdx = foundIdx;
+    // Lock carousel to matching photos (or default to first photo if none match yet)
+    filteredImgs = matches.length > 0 ? matches : [allImgs[0]];
   }
 
-  // Jump the carousel & dots to the matched photo (or imgs[0] fallback)
-  wrap.dataset.idx = matchIdx;
-  imgEl.src = imgs[matchIdx];
-  wrap.querySelectorAll(".carousel-dots span").forEach((dot, i) => {
-    dot.classList.toggle("active", i === matchIdx);
-  });
+  wrap.dataset.images = JSON.stringify(filteredImgs);
+  wrap.dataset.idx = 0;
+  wrap.innerHTML = buildCarouselHTML(filteredImgs, wrap.dataset.name || "");
+  initLightbox();
 }
   
 /* ================= CAROUSEL IMAGE CYCLER ================= */

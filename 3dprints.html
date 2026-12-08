@@ -112,7 +112,8 @@ body.light-theme .dropdown-trigger {
   border:1px solid rgba(255,255,255,0.05);
 }
 
-.master-dropdown:hover .master-dropdown-content {
+.master-dropdown:hover .master-dropdown-content,
+.master-dropdown.open .master-dropdown-content {
   display:block;
 }
 
@@ -205,6 +206,19 @@ body.light-theme .header-cart-btn {
 #themeToggle:hover {
   opacity:1;
   background:rgba(255,255,255,0.1);
+}
+
+@media (max-width: 768px) {
+  #themeToggle {
+    display: none;
+  }
+  .header-container {
+    gap: 8px;
+  }
+  .dropdown-trigger {
+    font-size: 0.85rem;
+    padding: 7px 10px;
+  }
 }
 
 /* ================= PREMIUM HERO OVERHAUL ================= */
@@ -1252,6 +1266,21 @@ filterButtons.forEach(button => {
 /* ================= THEME TOGGLE ================= */
 document.getElementById("themeToggle").addEventListener("click", () => {
   document.body.classList.toggle("light-theme");
+});
+
+/* ================= EXPLORE SERVICES MOBILE TAP DROPDOWN ================= */
+const masterDropdown = document.querySelector(".master-dropdown");
+const dropdownTrigger = document.querySelector(".dropdown-trigger");
+
+dropdownTrigger.addEventListener("click", (e) => {
+  e.stopPropagation();
+  masterDropdown.classList.toggle("open");
+});
+
+document.addEventListener("click", (e) => {
+  if (!masterDropdown.contains(e.target)) {
+    masterDropdown.classList.remove("open");
+  }
 });
 
 /* ================= LIGHTBOX MANAGEMENT ================= */

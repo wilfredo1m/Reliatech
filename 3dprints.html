@@ -11,8 +11,8 @@
   --bg-color:#000;
   --text-color:#fff;
   --card-bg:#111;
-  --button-bg:#28a745;
-  --button-hover:#1e7e34;
+  --button-bg:#f1641e;
+  --button-hover:#d95312;
   --header-bg:#111;
   --dropdown-bg:#222;
   --dropdown-hover:#333;
@@ -22,8 +22,8 @@ body.light-theme {
   --bg-color:#fff;
   --text-color:#000;
   --card-bg:#f4f4f4;
-  --button-bg:#007bff;
-  --button-hover:#0056b3;
+  --button-bg:#f1641e;
+  --button-hover:#d95312;
   --header-bg:#f9f9f9;
   --dropdown-bg:#fff;
   --dropdown-hover:#e6e6e6;
@@ -166,14 +166,9 @@ body.light-theme .dropdown-divider {
   padding:8px 14px;
   border-radius:20px;
   transition:0.2s;
-  background:rgba(40, 167, 69, 0.15);
-  color:#28a745;
+  background:rgba(241, 100, 30, 0.16);
+  color:#f1641e;
   font-size: 0.9rem;
-}
-
-body.light-theme .header-cart-btn {
-  background:rgba(0, 123, 255, 0.1);
-  color:#007bff;
 }
 
 .header-cart-btn:hover {
@@ -473,10 +468,7 @@ body.light-theme .img-placeholder {
   border-bottom: 1px solid rgba(0, 0, 0, 0.06);
 }
 
-.img-placeholder .cs-icon {
-  font-size: 2.2rem;
-}
-
+.img-placeholder .cs-icon { font-size: 2.2rem; }
 .img-placeholder .cs-badge {
   font-size: 0.85rem;
   font-weight: 800;
@@ -484,11 +476,7 @@ body.light-theme .img-placeholder {
   text-transform: uppercase;
   color: #f1641e;
 }
-
-.img-placeholder .cs-sub {
-  font-size: 0.8rem;
-  opacity: 0.7;
-}
+.img-placeholder .cs-sub { font-size: 0.8rem; opacity: 0.7; }
 
 /* ================= MULTI-IMAGE CARD CAROUSEL ================= */
 .card-carousel {
@@ -513,10 +501,7 @@ body.light-theme .img-placeholder {
   transition: 0.2s;
 }
 
-.product-card:hover .carousel-btn {
-  opacity: 1;
-}
-
+.product-card:hover .carousel-btn { opacity: 1; }
 .carousel-btn.prev { left: 8px; }
 .carousel-btn.next { right: 8px; }
 
@@ -549,6 +534,22 @@ body.light-theme .img-placeholder {
   flex-grow: 1;
 }
 
+/* ================= STYLES AVAILABLE BADGE ================= */
+.styles-badge {
+  display: inline-block;
+  width: fit-content;
+  background: rgba(241, 100, 30, 0.16);
+  color: #f1641e;
+  border: 1px solid rgba(241, 100, 30, 0.35);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+
 /* ================= TYPOGRAPHY & PRICE POLISH ================= */
 .product-card h3 {
   margin: 0;
@@ -573,53 +574,195 @@ body.light-theme .img-placeholder {
   flex-grow: 1;
 }
 
-/* ================= CONTROLS ================= */
+/* ================= VARIANT PILLS (SOLUTION 1) ================= */
+.variant-section {
+  margin-top: 10px;
+  margin-bottom: 14px;
+  padding: 10px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+body.light-theme .variant-section {
+  background: rgba(0, 0, 0, 0.025);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.variant-section.needs-selection {
+  border-color: #ff4d4d;
+  box-shadow: 0 0 12px rgba(255, 77, 77, 0.35);
+  animation: pillShake 0.35s ease;
+}
+
+@keyframes pillShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+.variant-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  opacity: 0.7;
+  margin-bottom: 8px;
+}
+
+.variant-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.variant-pill {
+  background: #1f1f1f;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 20px;
+  padding: 6px 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+body.light-theme .variant-pill {
+  background: #ffffff;
+  color: #111111;
+  border: 1px solid rgba(0, 0, 0, 0.16);
+}
+
+.variant-pill:hover {
+  border-color: #f1641e;
+  transform: translateY(-1px);
+}
+
+.variant-pill.active {
+  background: #ffffff;
+  color: #000000;
+  border-color: #f1641e;
+  box-shadow: 0 0 0 2px rgba(241, 100, 30, 0.45);
+  font-weight: 700;
+}
+
+body.light-theme .variant-pill.active {
+  background: #111111;
+  color: #ffffff;
+  border-color: #f1641e;
+  box-shadow: 0 0 0 2px rgba(241, 100, 30, 0.45);
+}
+
+/* ================= CONTROLS & ORANGE ADD TO CART ================= */
 .controls {
   display:flex;
-  flex-wrap:wrap;
+  flex-direction: column;
   gap:10px;
   margin-top:auto;
 }
 
-.qty,
-.color,
-.variant {
-  flex:1;
-  min-width:90px;
-  padding:10px;
-  border-radius:8px;
-  border:none;
-  background:#222;
-  color:#fff;
+.color-row {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
 }
 
-body.light-theme .qty,
-body.light-theme .color,
-body.light-theme .variant {
-  background:#e6e6e6;
-  color:#000;
+.control-sub-label {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  opacity: 0.65;
+}
+
+.color {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #222;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+body.light-theme .color {
+  background: #e6e6e6;
+  color: #000;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.action-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.qty-box {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #222;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 30px;
+  padding: 0 12px;
+  height: 44px;
+  box-sizing: border-box;
+}
+
+body.light-theme .qty-box {
+  background: #e6e6e6;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.qty-box span {
+  font-size: 0.75rem;
+  font-weight: 800;
+  opacity: 0.65;
+  text-transform: uppercase;
+}
+
+.qty {
+  width: 38px;
+  padding: 4px 0;
+  border: none;
+  background: transparent;
+  color: var(--text-color);
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-align: center;
+  outline: none;
 }
 
 .order-btn {
-  width:100%;
-  background:#222;
-  color:white;
-  border:none;
-  padding:12px;
-  border-radius:30px;
-  cursor:pointer;
-  font-weight:bold;
-  transition:.2s;
-}
-
-body.light-theme .order-btn {
-  background:#e6e6e6;
-  color:#000;
+  flex: 1;
+  height: 44px;
+  background: #f1641e;
+  color: #ffffff;
+  border: none;
+  padding: 0 18px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-weight: 800;
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 14px rgba(241, 100, 30, 0.32);
 }
 
 .order-btn:hover {
-  background:#000;
-  color:#fff;
+  background: #d95312;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(241, 100, 30, 0.45);
+}
+
+.order-btn:active {
+  transform: translateY(0);
 }
 
 /* ================= CUSTOM REQUEST STYLES ================= */
@@ -633,10 +776,7 @@ body.light-theme .order-btn {
   box-shadow: 0 4px 14px rgba(0,0,0,.15);
 }
 
-.custom-form-group {
-  margin-bottom: 20px;
-}
-
+.custom-form-group { margin-bottom: 20px; }
 .custom-form-group label {
   display: block;
   margin-bottom: 8px;
@@ -668,10 +808,7 @@ body.light-theme #checkoutModal input {
   border: 1px solid rgba(0, 0, 0, 0.1);
 }
 
-.custom-form-group textarea {
-  resize: vertical;
-  height: 100px;
-}
+.custom-form-group textarea { resize: vertical; height: 100px; }
 
 .custom-form-group input:focus, 
 .custom-form-group select:focus, 
@@ -698,9 +835,7 @@ body.light-theme #checkoutModal input {
   overflow-y: auto;
 }
 
-.invoice-modal-backdrop.show {
-  display: flex;
-}
+.invoice-modal-backdrop.show { display: flex; }
 
 .invoice-sheet {
   background: #ffffff;
@@ -724,21 +859,9 @@ body.light-theme #checkoutModal input {
   gap: 12px;
 }
 
-.invoice-header h2 {
-  margin: 0;
-  color: #f1641e;
-  font-size: 1.3rem;
-}
-
-.invoice-header .order-id-line {
-  margin: 6px 0 0 0;
-  color: #cccccc;
-  font-size: 0.85rem;
-}
-
-.invoice-body {
-  padding: 22px 24px 26px 24px;
-}
+.invoice-header h2 { margin: 0; color: #f1641e; font-size: 1.3rem; }
+.invoice-header .order-id-line { margin: 6px 0 0 0; color: #cccccc; font-size: 0.85rem; }
+.invoice-body { padding: 22px 24px 26px 24px; }
 
 .invoice-section-title {
   font-size: 0.75rem;
@@ -749,11 +872,7 @@ body.light-theme #checkoutModal input {
   margin-bottom: 8px;
 }
 
-.invoice-customer-details p {
-  margin: 3px 0;
-  font-size: 0.9rem;
-  color: #111111;
-}
+.invoice-customer-details p { margin: 3px 0; font-size: 0.9rem; color: #111111; }
 
 .invoice-email-notice {
   background: #eef7f1;
@@ -777,11 +896,7 @@ body.light-theme #checkoutModal input {
   line-height: 1.45;
 }
 
-.invoice-table {
-  width: 100%;
-  border-collapse: collapse;
-}
-
+.invoice-table { width: 100%; border-collapse: collapse; }
 .invoice-table th {
   background: #f3f3f3;
   text-align: left;
@@ -790,7 +905,6 @@ body.light-theme #checkoutModal input {
   text-transform: uppercase;
   padding: 9px 10px;
 }
-
 .invoice-table td {
   padding: 11px 10px;
   border-bottom: 1px solid #eeeeee;
@@ -798,54 +912,20 @@ body.light-theme #checkoutModal input {
   vertical-align: middle;
 }
 
-.invoice-thumb {
-  width: 48px;
-  height: 48px;
-  object-fit: cover;
-  border-radius: 8px;
-  display: block;
-}
-
+.invoice-thumb { width: 48px; height: 48px; object-fit: cover; border-radius: 8px; display: block; }
 .invoice-thumb-fallback {
-  width: 48px;
-  height: 48px;
-  background: #eeeeee;
-  border-radius: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.1rem;
+  width: 48px; height: 48px; background: #eeeeee; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center; font-size: 1.1rem;
 }
 
-.invoice-total-row {
-  text-align: right;
-  margin-top: 16px;
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: #111111;
-}
-
-.invoice-total-row span {
-  color: #1e9e49;
-}
+.invoice-total-row { text-align: right; margin-top: 16px; font-size: 1.15rem; font-weight: 700; color: #111111; }
+.invoice-total-row span { color: #1e9e49; }
 
 .invoice-done-btn {
-  margin-top: 20px;
-  width: 100%;
-  padding: 13px;
-  background: #f1641e;
-  color: #ffffff;
-  border: none;
-  border-radius: 30px;
-  font-weight: 700;
-  font-size: 0.95rem;
-  cursor: pointer;
-  transition: 0.2s;
+  margin-top: 20px; width: 100%; padding: 13px; background: #f1641e; color: #ffffff;
+  border: none; border-radius: 30px; font-weight: 700; font-size: 0.95rem; cursor: pointer; transition: 0.2s;
 }
-
-.invoice-done-btn:hover {
-  background: #d95312;
-}
+.invoice-done-btn:hover { background: #d95312; }
 
 /* ================= CUSTOM REQUEST SUCCESS POPUP MODAL ================= */
 .success-modal-backdrop {
@@ -861,9 +941,7 @@ body.light-theme #checkoutModal input {
   padding: 20px;
 }
 
-.success-modal-backdrop.show {
-  display: flex;
-}
+.success-modal-backdrop.show { display: flex; }
 
 .success-modal-card {
   background: var(--card-bg);
@@ -927,23 +1005,11 @@ body.light-theme #checkoutModal input {
   box-sizing: border-box;
 }
 
-.cart-drawer.open { 
-  transform: translateX(-360px); 
-}
+.cart-drawer.open { transform: translateX(-360px); }
 .overlay.show { display:block; }
 
-.cart-item {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  padding: 16px 0;
-}
-
-.remove {
-  color: #ff4d4d;
-  cursor: pointer;
-  font-size: 0.85rem;
-  font-weight: 600;
-  transition: opacity 0.2s;
-}
+.cart-item { border-bottom: 1px solid rgba(255, 255, 255, 0.08); padding: 16px 0; }
+.remove { color: #ff4d4d; cursor: pointer; font-size: 0.85rem; font-weight: 600; transition: opacity 0.2s; }
 .remove:hover { opacity: 0.8; }
 
 .qty-controls {
@@ -973,16 +1039,8 @@ body.light-theme #checkoutModal input {
   justify-content: center;
 }
 
-.qty-controls button:hover {
-  background: rgba(255,255,255,0.12);
-}
-
-.qty-controls span {
-  font-weight: 600;
-  min-width: 22px;
-  text-align: center;
-  font-size: 0.9rem;
-}
+.qty-controls button:hover { background: rgba(255,255,255,0.12); }
+.qty-controls span { font-weight: 600; min-width: 22px; text-align: center; font-size: 0.9rem; }
 
 .lightbox {
   display:none;
@@ -994,10 +1052,7 @@ body.light-theme #checkoutModal input {
   z-index:99999;
 }
 
-.lightbox img {
-  max-width:90%;
-  max-height:90%;
-}
+.lightbox img { max-width:90%; max-height:90%; }
 
 .toast {
   position:fixed;
@@ -1041,7 +1096,6 @@ body.light-theme #checkoutModal input {
 
 <body>
 
-<!-- ================= SLIMMED COMPACT INTEGRATED HEADER ================= -->
 <header>
   <div class="header-container">
     <div class="header-left">
@@ -1243,10 +1297,10 @@ body.light-theme #checkoutModal input {
     <input id="custPhone" placeholder="Phone Number" style="width:100%; margin:5px 0; padding:8px; box-sizing: border-box;">
     <p id="orderStatus" style="margin-top:10px; font-size:0.9rem;"></p>
     
-    <button id="submitBtn" onclick="submitOrder()" style="margin-top:10px; width:100%; padding:10px; background:#28a745; color:white; border:none; font-weight:bold; cursor:pointer;">
+    <button id="submitBtn" onclick="submitOrder()" style="margin-top:10px; width:100%; padding:10px; background:#f1641e; color:white; border:none; border-radius:30px; font-weight:bold; cursor:pointer;">
       Submit Order
     </button>
-    <button onclick="closeCheckout()" style="margin-top:5px; width:100%; padding:8px; cursor:pointer;">
+    <button onclick="closeCheckout()" style="margin-top:5px; width:100%; padding:8px; cursor:pointer; background:transparent; color:var(--text-color); border:1px solid rgba(255,255,255,0.15); border-radius:30px;">
       Cancel
     </button>
   </div>
@@ -1352,27 +1406,60 @@ function renderCatalog(items) {
 
     if (hasColors) {
       const colorList = item.Colors.split(",").map(c => c.trim());
-      colorOptionsHTML = `<select class="color">`;
-      colorList.forEach(color => {
-        colorOptionsHTML += `<option>${color}</option>`;
-      });
-      colorOptionsHTML += `</select>`;
+      colorOptionsHTML = `
+        <div class="color-row">
+          <span class="control-sub-label">Choose Color (${colorList.length})</span>
+          <select class="color">
+            ${colorList.map(color => `<option>${color}</option>`).join("")}
+          </select>
+        </div>
+      `;
     }
 
     const hasVariants = item.Variants && item.Variants.toString().toLowerCase() !== "n/a" && item.Variants.toString().trim() !== "";
-    let variantOptionsHTML = "";
-    let displayPrice = item.Price;
+    let variantSectionHTML = "";
+    let stylesBadgeHTML = "";
+    let displayPrice = `$${item.Price}`;
 
     if (hasVariants) {
       const variantList = item.Variants.split(",").map(v => v.trim()).filter(Boolean);
-      variantOptionsHTML = `<select class="variant" onchange="updateCardPrice(this)">`;
-      variantOptionsHTML += `<option value="" data-price="${item.Price}">Select an option</option>`;
-      variantList.forEach(entry => {
+      const prices = variantList.map(entry => {
+        const [, vPrice] = entry.split(":").map(s => s.trim());
+        return parseFloat(vPrice || item.Price) || 0;
+      });
+      const minPrice = Math.min(...prices);
+      const maxPrice = Math.max(...prices);
+      if (minPrice !== maxPrice) {
+        displayPrice = `$${minPrice} - $${maxPrice}`;
+      }
+
+      stylesBadgeHTML = `<div class="styles-badge">${variantList.length} Styles Available</div>`;
+
+      const pillsHTML = variantList.map(entry => {
         const [vName, vPrice] = entry.split(":").map(s => s.trim());
         const priceVal = vPrice || item.Price;
-        variantOptionsHTML += `<option value="${escapeHtml(vName)}" data-price="${priceVal}">${escapeHtml(vName)} ($${priceVal})</option>`;
-      });
-      variantOptionsHTML += `</select>`;
+        return `
+          <button
+            type="button"
+            class="variant-pill"
+            data-variant="${escapeHtml(vName)}"
+            data-price="${priceVal}"
+            onclick="selectVariantPill(this)"
+          >
+            ${escapeHtml(vName)} ($${priceVal})
+          </button>
+        `;
+      }).join("");
+
+      variantSectionHTML = `
+        <div class="variant-section" data-has-variants="true">
+          <div class="variant-label">
+            <span>Choose Style:</span>
+            <span class="variant-selected-hint" style="color:#f1641e;">Select one</span>
+          </div>
+          <div class="variant-pills">${pillsHTML}</div>
+        </div>
+      `;
     }
 
     const card = document.createElement("div");
@@ -1389,16 +1476,22 @@ function renderCatalog(items) {
         ${buildCarouselHTML(images, item.Name)}
       </div>
       <div class="product-info">
+        ${stylesBadgeHTML}
         <h3>${item.Name}</h3>
-        <div class="price">$${displayPrice}</div>
+        <div class="price">${displayPrice}</div>
         <p>${item.Description}</p>
+        ${variantSectionHTML}
         <div class="controls">
-          <input class="qty" type="number" value="1" min="1" oninput="this.value = Math.max(1, this.value)">
-          ${variantOptionsHTML}
           ${colorOptionsHTML}
-          <button class="order-btn" onclick="addToCart('${escapeHtml(item.Name)}', ${item.Price}, '${escapeHtml(images[0] || "")}', this)">
-            Add to Cart
-          </button>
+          <div class="action-row">
+            <div class="qty-box">
+              <span>Qty:</span>
+              <input class="qty" type="number" value="1" min="1" oninput="this.value = Math.max(1, this.value)">
+            </div>
+            <button class="order-btn" onclick="addToCart('${escapeHtml(item.Name)}', ${item.Price}, '${escapeHtml(images[0] || "")}', this)">
+              Add to Cart
+            </button>
+          </div>
         </div>
       </div>
     `;
@@ -1408,10 +1501,19 @@ function renderCatalog(items) {
   initLightbox();
 }
 
-function updateCardPrice(selectEl) {
-  const card = selectEl.closest(".product-card");
-  const selectedOpt = selectEl.options[selectEl.selectedIndex];
-  const newPrice = selectedOpt.dataset.price;
+function selectVariantPill(pillEl) {
+  const card = pillEl.closest(".product-card");
+  const section = pillEl.closest(".variant-section");
+
+  section.classList.remove("needs-selection");
+  section.querySelectorAll(".variant-pill").forEach(p => p.classList.remove("active"));
+  pillEl.classList.add("active");
+
+  const selectedName = pillEl.dataset.variant;
+  const newPrice = pillEl.dataset.price;
+
+  const hintEl = section.querySelector(".variant-selected-hint");
+  if (hintEl) hintEl.textContent = selectedName;
 
   if (newPrice) {
     card.querySelector(".price").textContent = `$${newPrice}`;
@@ -1421,28 +1523,23 @@ function updateCardPrice(selectEl) {
   const allImgs = wrap ? JSON.parse(wrap.dataset.allImages || "[]") : [];
   if (!wrap || allImgs.length === 0) return;
 
-  const variantName = selectedOpt.value.toLowerCase().trim();
-  let filteredImgs = allImgs;
+  const variantName = selectedName.toLowerCase().trim();
+  const cleanFull = variantName.replace(/[\s\-_]+/g, "");
+  const cleanBase = variantName.split(/[\-\(]/)[0].trim().replace(/[\s\-_]+/g, "");
 
-  if (variantName) {
-    const cleanFull = variantName.replace(/[\s\-_]+/g, "");
-    const cleanBase = variantName.split(/[\-\(]/)[0].trim().replace(/[\s\-_]+/g, "");
+  let matches = allImgs.filter(path => {
+    const fileName = path.split("/").pop().split(".")[0].toLowerCase().replace(/[\s\-_]+/g, "");
+    return fileName.includes(cleanFull);
+  });
 
-    let matches = allImgs.filter(path => {
+  if (matches.length === 0 && cleanBase) {
+    matches = allImgs.filter(path => {
       const fileName = path.split("/").pop().split(".")[0].toLowerCase().replace(/[\s\-_]+/g, "");
-      return fileName.includes(cleanFull);
+      return fileName.includes(cleanBase);
     });
-
-    if (matches.length === 0 && cleanBase) {
-      matches = allImgs.filter(path => {
-        const fileName = path.split("/").pop().split(".")[0].toLowerCase().replace(/[\s\-_]+/g, "");
-        return fileName.includes(cleanBase);
-      });
-    }
-
-    filteredImgs = matches.length > 0 ? matches : [allImgs[0]];
   }
 
+  const filteredImgs = matches.length > 0 ? matches : [allImgs[0]];
   wrap.dataset.images = JSON.stringify(filteredImgs);
   wrap.dataset.idx = 0;
   wrap.innerHTML = buildCarouselHTML(filteredImgs, wrap.dataset.name || "");
@@ -1589,24 +1686,28 @@ overlay.onclick = () => {
 };
 
 function addToCart(name, price, imgPath, buttonEl) {
-  const controlsDiv = buttonEl.parentElement;
-  const qtyInput = controlsDiv.querySelector(".qty");
-  const colorSelect = controlsDiv.querySelector(".color");
-  const variantSelect = controlsDiv.querySelector(".variant");
+  const card = buttonEl.closest(".product-card");
+  const qtyInput = card.querySelector(".qty");
+  const colorSelect = card.querySelector(".color");
+  const variantSection = card.querySelector(".variant-section");
+  const activePill = card.querySelector(".variant-pill.active");
 
-  if (variantSelect && !variantSelect.value) {
-    alert("Please select an option first.");
+  if (variantSection && !activePill) {
+    variantSection.classList.remove("needs-selection");
+    void variantSection.offsetWidth;
+    variantSection.classList.add("needs-selection");
+    showToast("Please choose a style above");
     return;
   }
   
   let qty = Math.max(1, parseInt(qtyInput.value) || 1);
   let color = colorSelect ? colorSelect.value : "N/A";
-  let finalName = variantSelect ? `${name} (${variantSelect.value})` : name;
-  let finalPrice = variantSelect
-    ? parseFloat(variantSelect.options[variantSelect.selectedIndex].dataset.price)
+  let finalName = activePill ? `${name} (${activePill.dataset.variant})` : name;
+  let finalPrice = activePill
+    ? parseFloat(activePill.dataset.price)
     : +price;
 
-  const cardImg = buttonEl.closest(".product-card").querySelector(".card-carousel img");
+  const cardImg = card.querySelector(".card-carousel img");
   const activeImgPath = cardImg ? cardImg.getAttribute("src") : imgPath;
   const fullImgUrl = activeImgPath ? new URL(activeImgPath, window.location.origin).href : "";
 
@@ -1654,7 +1755,7 @@ function updateCartUI(){
   box.innerHTML += `
     <hr style="border-color:#333; margin-top:15px;">
     <h3>Total: $${total}</h3>
-    <button onclick="openCheckout()" style="width:100%; padding:12px; background:#28a745; color:white; border:none; font-weight:bold; border-radius:4px; cursor:pointer; margin-top:10px;">
+    <button onclick="openCheckout()" style="width:100%; padding:12px; background:#f1641e; color:white; border:none; font-weight:bold; border-radius:30px; cursor:pointer; margin-top:10px;">
       Checkout
     </button>
   `;

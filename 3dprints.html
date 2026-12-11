@@ -575,7 +575,7 @@ body.light-theme .img-placeholder {
   flex-grow: 1;
 }
 
-/* ================= VARIANT PILLS (SOLUTION 1) ================= */
+/* ================= VARIANT PILLS ================= */
 .variant-section {
   margin-top: 10px;
   margin-bottom: 14px;
@@ -976,41 +976,193 @@ body.light-theme #checkoutModal input {
   margin: 0 auto 16px auto;
 }
 
-/* ================= OVERLAYS & GLASSMORPHIC MODALS ================= */
-.overlay {
-  position:fixed;
-  inset:0;
-  background:rgba(0,0,0,0.6);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
-  display:none;
-  z-index:9998;
-}
-
-.cart-drawer {
+/* ================= CENTERED CART SPLASH MODAL ================= */
+.cart-splash-backdrop {
+  display: none;
   position: fixed;
-  top: 0;
-  right: -360px;
-  width: 340px;
-  height: 100%;
-  background: rgba(17, 17, 17, 0.75);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  padding: 24px;
-  transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+  inset: 0;
+  background: rgba(0, 0, 0, 0.76);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   z-index: 9999;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
   overflow-y: auto;
-  color: #fff;
-  border-left: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: -10px 0 30px rgba(0,0,0,0.3);
-  box-sizing: border-box;
 }
 
-.cart-drawer.open { transform: translateX(-360px); }
-.overlay.show { display:block; }
+.cart-splash-backdrop.show {
+  display: flex;
+}
 
-.cart-item { border-bottom: 1px solid rgba(255, 255, 255, 0.08); padding: 16px 0; }
-.remove { color: #ff4d4d; cursor: pointer; font-size: 0.85rem; font-weight: 600; transition: opacity 0.2s; }
+.cart-splash-card {
+  background: var(--card-bg);
+  color: var(--text-color);
+  width: 100%;
+  max-width: 680px;
+  max-height: 86vh;
+  border-radius: 22px;
+  border: 1px solid rgba(241, 100, 30, 0.35);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: modalPopIn 0.22s cubic-bezier(0.165, 0.84, 0.44, 1);
+  margin: auto;
+}
+
+.cart-splash-header {
+  padding: 18px 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+body.light-theme .cart-splash-header {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.cart-splash-header h3 {
+  margin: 0;
+  font-size: 1.3rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cart-close-x {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-color);
+  border: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-size: 1.2rem;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.2s;
+}
+
+body.light-theme .cart-close-x {
+  background: rgba(0, 0, 0, 0.06);
+}
+
+.cart-close-x:hover {
+  background: #f1641e;
+  color: #fff;
+}
+
+.cart-splash-body {
+  padding: 16px 24px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.cart-empty-state {
+  text-align: center;
+  padding: 44px 16px;
+}
+
+.cart-empty-state .empty-icon {
+  font-size: 2.6rem;
+  margin-bottom: 10px;
+}
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+body.light-theme .cart-item {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.cart-item:last-child {
+  border-bottom: none;
+}
+
+.cart-item-thumb {
+  width: 72px;
+  height: 72px;
+  border-radius: 12px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #1d1d1d;
+}
+
+.cart-item-thumb-fallback {
+  width: 72px;
+  height: 72px;
+  border-radius: 12px;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+}
+
+body.light-theme .cart-item-thumb-fallback {
+  background: rgba(0, 0, 0, 0.06);
+}
+
+.cart-item-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.cart-item-title {
+  margin: 0 0 4px 0;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.cart-item-meta {
+  margin: 0 0 10px 0;
+  font-size: 0.85rem;
+  opacity: 0.72;
+}
+
+.cart-item-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.cart-item-right {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.cart-item-subtotal {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #f1641e;
+}
+
+.cart-item-unit {
+  font-size: 0.78rem;
+  opacity: 0.6;
+  margin-top: 2px;
+}
+
+.remove {
+  color: #ff4d4d;
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition: opacity 0.2s;
+}
 .remove:hover { opacity: 0.8; }
 
 .qty-controls {
@@ -1021,12 +1173,17 @@ body.light-theme #checkoutModal input {
   padding: 4px;
   border-radius: 30px;
   max-width: fit-content;
-  border: 1px solid rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+body.light-theme .qty-controls {
+  background: rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(0, 0, 0, 0.08);
 }
 
 .qty-controls button {
   background: transparent;
-  color: #fff;
+  color: var(--text-color);
   border: none;
   width: 28px;
   height: 28px;
@@ -1040,8 +1197,94 @@ body.light-theme #checkoutModal input {
   justify-content: center;
 }
 
-.qty-controls button:hover { background: rgba(255,255,255,0.12); }
-.qty-controls span { font-weight: 600; min-width: 22px; text-align: center; font-size: 0.9rem; }
+.qty-controls button:hover { background: rgba(241, 100, 30, 0.2); }
+.qty-controls span { font-weight: 700; min-width: 24px; text-align: center; font-size: 0.9rem; }
+
+.cart-splash-footer {
+  padding: 18px 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(0, 0, 0, 0.18);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+body.light-theme .cart-splash-footer {
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  background: rgba(0, 0, 0, 0.02);
+}
+
+.cart-total-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.cart-footer-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+.continue-shopping-btn {
+  flex: 1;
+  padding: 13px 16px;
+  background: transparent;
+  color: var(--text-color);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 30px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+body.light-theme .continue-shopping-btn {
+  border: 1px solid rgba(0, 0, 0, 0.18);
+}
+
+.continue-shopping-btn:hover {
+  border-color: #f1641e;
+  color: #f1641e;
+}
+
+.checkout-splash-btn {
+  flex: 1.4;
+  padding: 13px 20px;
+  background: #f1641e;
+  color: #ffffff;
+  border: none;
+  border-radius: 30px;
+  font-weight: 800;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: 0.2s;
+  box-shadow: 0 4px 14px rgba(241, 100, 30, 0.35);
+}
+
+.checkout-splash-btn:hover {
+  background: #d95312;
+}
+
+@media (max-width: 540px) {
+  .cart-splash-header,
+  .cart-splash-body,
+  .cart-splash-footer {
+    padding: 16px;
+  }
+  .cart-item {
+    gap: 12px;
+  }
+  .cart-item-thumb,
+  .cart-item-thumb-fallback {
+    width: 60px;
+    height: 60px;
+  }
+  .cart-footer-buttons {
+    flex-direction: column-reverse;
+  }
+}
 
 .lightbox {
   display:none;
@@ -1292,8 +1535,11 @@ body.light-theme #checkoutModal input {
   <img id="lightbox-img" alt="Enlarged View">
 </div>
 
-<div class="overlay" id="overlay"></div>
-<div class="cart-drawer" id="drawer"></div>
+<!-- ================= CENTERED CART SPLASH MODAL ================= -->
+<div class="cart-splash-backdrop" id="cartSplashModal" role="dialog" aria-modal="true" aria-label="Your Shopping Cart">
+  <div class="cart-splash-card" id="drawer"></div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <div id="checkoutModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.7); z-index:100000; justify-content:center; align-items:center;">
@@ -1316,10 +1562,32 @@ body.light-theme #checkoutModal input {
 <script>
 /* ================= CONFIGURATION ================= */
 const API_URL = "https://script.google.com/macros/s/AKfycbzE3ClMRXPtySMu-NoTJsVeFImOh-8gYPjFE0tYLqV9AyiknmiWka9lKcl0WSM6cN88nA/exec";
+const CART_STORAGE_KEY = "reliatech_cart_v1";
 
 let catalogItems = [];
-let cart = [];
+let displayedItems = [];
+let cart = loadCartFromStorage();
 let customSuccessTimer = null;
+
+function loadCartFromStorage() {
+  try {
+    const raw = localStorage.getItem(CART_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (e) {
+    console.warn("Could not read cart from localStorage:", e);
+    return [];
+  }
+}
+
+function saveCartToStorage() {
+  try {
+    localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+  } catch (e) {
+    console.warn("Could not save cart to localStorage:", e);
+  }
+}
 
 const PLACEHOLDER_HTML = `
   <div class="img-placeholder">
@@ -1340,6 +1608,8 @@ function handleImgError(imgEl) {
 
 /* ================= FETCH DYNAMIC CATALOG ================= */
 document.addEventListener("DOMContentLoaded", () => {
+  updateCartUI();
+
   const container = document.getElementById("productsContainer");
 
   const savedFilter = sessionStorage.getItem("activeFilter");
@@ -1391,7 +1661,7 @@ function buildCarouselHTML(images, altText) {
 
   return `
     ${hasMulti ? `<button class="carousel-btn prev" onclick="stepImg(this, -1)">‹</button>` : ""}
-    <img src="${images[0]}" loading="lazy" alt="${escapeHtml(altText)}" onerror="handleImgError(this)">
+    <img src="${escapeHtml(images[0])}" loading="lazy" alt="${escapeHtml(altText)}" onerror="handleImgError(this)">
     ${hasMulti ? `<button class="carousel-btn next" onclick="stepImg(this, 1)">›</button>` : ""}
     ${dotsHTML}
   `;
@@ -1399,6 +1669,7 @@ function buildCarouselHTML(images, altText) {
 
 /* ================= DYNAMIC INVENTORY RENDER ENGINE ================= */
 function renderCatalog(items) {
+  displayedItems = items;
   const container = document.getElementById("productsContainer");
   container.innerHTML = ""; 
 
@@ -1407,7 +1678,7 @@ function renderCatalog(items) {
     return;
   }
 
-  items.forEach(item => {
+  items.forEach((item, index) => {
     const hasColors = item.Colors && item.Colors.toString().toLowerCase() !== "n/a" && item.Colors.toString().trim() !== "";
     let colorOptionsHTML = "";
 
@@ -1417,7 +1688,7 @@ function renderCatalog(items) {
         <div class="color-row">
           <span class="control-sub-label">Choose Color (${colorList.length})</span>
           <select class="color">
-            ${colorList.map(color => `<option>${color}</option>`).join("")}
+            ${colorList.map(color => `<option>${escapeHtml(color)}</option>`).join("")}
           </select>
         </div>
       `;
@@ -1450,10 +1721,10 @@ function renderCatalog(items) {
             type="button"
             class="variant-pill"
             data-variant="${escapeHtml(vName)}"
-            data-price="${priceVal}"
+            data-price="${escapeHtml(priceVal)}"
             onclick="selectVariantPill(this)"
           >
-            ${escapeHtml(vName)} ($${priceVal})
+            ${escapeHtml(vName)} ($${escapeHtml(priceVal)})
           </button>
         `;
       }).join("");
@@ -1479,14 +1750,14 @@ function renderCatalog(items) {
       : [];
 
     card.innerHTML = `
-      <div class="card-carousel" data-all-images='${JSON.stringify(images)}' data-images='${JSON.stringify(images)}' data-idx="0" data-name="${escapeHtml(item.Name)}">
+      <div class="card-carousel" data-all-images="${escapeHtml(JSON.stringify(images))}" data-images="${escapeHtml(JSON.stringify(images))}" data-idx="0" data-name="${escapeHtml(item.Name)}">
         ${buildCarouselHTML(images, item.Name)}
       </div>
       <div class="product-info">
         ${stylesBadgeHTML}
-        <h3>${item.Name}</h3>
-        <div class="price">${displayPrice}</div>
-        <p>${item.Description}</p>
+        <h3>${escapeHtml(item.Name)}</h3>
+        <div class="price">${escapeHtml(displayPrice)}</div>
+        <p>${escapeHtml(item.Description)}</p>
         ${variantSectionHTML}
         <div class="controls">
           ${colorOptionsHTML}
@@ -1495,7 +1766,7 @@ function renderCatalog(items) {
               <span>Qty:</span>
               <input class="qty" type="number" value="1" min="1" oninput="this.value = Math.max(1, this.value)">
             </div>
-            <button class="order-btn" onclick="addToCart('${escapeHtml(item.Name)}', ${item.Price}, '${escapeHtml(images[0] || "")}', this)">
+            <button type="button" class="order-btn" data-index="${index}">
               Add to Cart
             </button>
           </div>
@@ -1507,6 +1778,23 @@ function renderCatalog(items) {
 
   initLightbox();
 }
+
+// Apostrophe-safe event delegation for Add to Cart buttons
+document.getElementById("productsContainer").addEventListener("click", (event) => {
+  const btn = event.target.closest(".order-btn[data-index]");
+  if (!btn) return;
+
+  const idx = parseInt(btn.dataset.index, 10);
+  const item = displayedItems[idx];
+  if (!item) return;
+
+  const rawImg = item.Image ? item.Image.toString().trim() : "";
+  const firstImg = (rawImg && rawImg.toLowerCase() !== "n/a")
+    ? rawImg.split(",").map(s => s.trim()).filter(Boolean)[0] || ""
+    : "";
+
+  addToCart(item.Name, item.Price, firstImg, btn);
+});
 
 function selectVariantPill(pillEl) {
   const card = pillEl.closest(".product-card");
@@ -1558,7 +1846,7 @@ function stepImg(btn, dir) {
   const wrap = btn.parentElement;
   const imgs = JSON.parse(wrap.dataset.images);
   
-  let idx = (parseInt(wrap.dataset.idx) + dir + imgs.length) % imgs.length;
+  let idx = (parseInt(wrap.dataset.idx, 10) + dir + imgs.length) % imgs.length;
   
   wrap.dataset.idx = idx;
   wrap.querySelector("img").src = imgs[idx];
@@ -1678,19 +1966,33 @@ function showToast(msg){
   setTimeout(() => toast.classList.remove("show"), 1200);
 }
 
-/* ================= SHOPPING CART BUSINESS LOGIC ================= */
-const drawer = document.getElementById("drawer");
-const overlay = document.getElementById("overlay");
+/* ================= SHOPPING CART SPLASH MODAL LOGIC ================= */
+const cartSplashModal = document.getElementById("cartSplashModal");
 
-document.getElementById("cartBtn").onclick = () => {
-  drawer.classList.add("open");
-  overlay.classList.add("show");
-};
+function openCartSplash() {
+  updateCartUI();
+  cartSplashModal.classList.add("show");
+}
 
-overlay.onclick = () => {
-  drawer.classList.remove("open");
-  overlay.classList.remove("show");
-};
+function closeCartSplash() {
+  cartSplashModal.classList.remove("show");
+}
+
+document.getElementById("cartBtn").onclick = openCartSplash;
+
+cartSplashModal.addEventListener("click", (e) => {
+  if (e.target === cartSplashModal) {
+    closeCartSplash();
+  }
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    if (cartSplashModal.classList.contains("show")) closeCartSplash();
+    if (document.getElementById("checkoutModal").style.display === "flex") closeCheckout();
+    if (lightbox.style.display === "flex") lightbox.style.display = "none";
+  }
+});
 
 function addToCart(name, price, imgPath, buttonEl) {
   const card = buttonEl.closest(".product-card");
@@ -1707,76 +2009,136 @@ function addToCart(name, price, imgPath, buttonEl) {
     return;
   }
   
-  let qty = Math.max(1, parseInt(qtyInput.value) || 1);
+  let qty = Math.max(1, parseInt(qtyInput.value, 10) || 1);
   let color = colorSelect ? colorSelect.value : "N/A";
-  let finalName = activePill ? `${name} (${activePill.dataset.variant})` : name;
+  let finalName = activePill ? `${name} (${activePill.dataset.variant})` : String(name);
   let finalPrice = activePill
     ? parseFloat(activePill.dataset.price)
     : +price;
 
   const cardImg = card.querySelector(".card-carousel img");
   const activeImgPath = cardImg ? cardImg.getAttribute("src") : imgPath;
-  const fullImgUrl = activeImgPath ? new URL(activeImgPath, window.location.origin).href : "";
+  const fullImgUrl = activeImgPath ? new URL(activeImgPath, window.location.href).href : "";
 
   const existingItem = cart.find(item => item.name === finalName && item.color === color);
   
   if (existingItem) {
     existingItem.qty += qty;
+    if (!existingItem.image && fullImgUrl) existingItem.image = fullImgUrl;
   } else {
     cart.push({ name: finalName, price: finalPrice, qty, color, image: fullImgUrl });
   }
 
+  saveCartToStorage();
   showToast("Added to cart");
   updateCartUI();
   qtyInput.value = 1; 
 }
 
 function updateCartUI(){
-  let box = document.getElementById("drawer");
-  let total = 0;
+  const box = document.getElementById("drawer");
+  const totalCount = cart.reduce((sum, item) => sum + (Number(item.qty) || 0), 0);
+  document.getElementById("count").innerText = totalCount;
 
-  box.innerHTML = `
-    <h3 style="margin-top:10px;">Your Cart</h3>
-    <hr style="border-color:#333;">
-  `;
-
-  cart.forEach((item, i) => {
-    let t = item.price * item.qty;
-    total += t;
-
-    box.innerHTML += `
-      <div class="cart-item">
-        <p style="margin:4px 0;"><b>${item.name}</b></p>
-        <p style="margin:4px 0; font-size:0.9rem; opacity:0.7;">Color: ${item.color}</p>
-        <div class="qty-controls" style="margin:8px 0;">
-          <button onclick="dec(${i})">-</button>
-          <span>${item.qty}</span>
-          <button onclick="inc(${i})">+</button>
+  if (cart.length === 0) {
+    box.innerHTML = `
+      <div class="cart-splash-header">
+        <h3>🛒 Your Cart</h3>
+        <button type="button" class="cart-close-x" onclick="closeCartSplash()" aria-label="Close Cart">&times;</button>
+      </div>
+      <div class="cart-splash-body">
+        <div class="cart-empty-state">
+          <div class="empty-icon">🖨️</div>
+          <h4 style="margin:0 0 8px 0; font-size:1.15rem;">Your cart is empty</h4>
+          <p style="margin:0; font-size:0.9rem; opacity:0.7;">Browse our 3D prints and add your favorites to get started.</p>
         </div>
-        <p style="margin:4px 0; color:#f1641e;"><b>$${t}</b></p>
-        <span class="remove" onclick="removeItem(${i})">Remove</span>
+      </div>
+      <div class="cart-splash-footer">
+        <button type="button" class="checkout-splash-btn" onclick="closeCartSplash()">Continue Shopping</button>
       </div>
     `;
-  });
+    return;
+  }
 
-  box.innerHTML += `
-    <hr style="border-color:#333; margin-top:15px;">
-    <h3>Total: $${total}</h3>
-    <button onclick="openCheckout()" style="width:100%; padding:12px; background:#f1641e; color:white; border:none; font-weight:bold; border-radius:30px; cursor:pointer; margin-top:10px;">
-      Checkout
-    </button>
+  let total = 0;
+  const itemsHTML = cart.map((item, i) => {
+    const unitPrice = Number(item.price) || 0;
+    const itemQty = Number(item.qty) || 1;
+    const lineTotal = unitPrice * itemQty;
+    total += lineTotal;
+
+    const thumbHTML = item.image
+      ? `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" class="cart-item-thumb" onerror="this.outerHTML='<div class=&quot;cart-item-thumb-fallback&quot;>&#128424;</div>'">`
+      : `<div class="cart-item-thumb-fallback">&#128424;</div>`;
+
+    return `
+      <div class="cart-item">
+        ${thumbHTML}
+        <div class="cart-item-details">
+          <div class="cart-item-title">${escapeHtml(item.name)}</div>
+          <div class="cart-item-meta">Color: ${escapeHtml(item.color || "N/A")}</div>
+          <div class="cart-item-actions">
+            <div class="qty-controls">
+              <button type="button" onclick="dec(${i})" aria-label="Decrease quantity">-</button>
+              <span>${itemQty}</span>
+              <button type="button" onclick="inc(${i})" aria-label="Increase quantity">+</button>
+            </div>
+            <span class="remove" onclick="removeItem(${i})">Remove</span>
+          </div>
+        </div>
+        <div class="cart-item-right">
+          <div class="cart-item-subtotal">$${lineTotal.toFixed(2)}</div>
+          <div class="cart-item-unit">$${unitPrice.toFixed(2)} ea</div>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  box.innerHTML = `
+    <div class="cart-splash-header">
+      <h3>🛒 Your Cart <span style="font-size:0.9rem; opacity:0.65; font-weight:600;">(${totalCount} item${totalCount === 1 ? "" : "s"})</span></h3>
+      <button type="button" class="cart-close-x" onclick="closeCartSplash()" aria-label="Close Cart">&times;</button>
+    </div>
+    <div class="cart-splash-body">
+      ${itemsHTML}
+    </div>
+    <div class="cart-splash-footer">
+      <div class="cart-total-bar">
+        <span>Total</span>
+        <span style="color:#f1641e;">$${total.toFixed(2)}</span>
+      </div>
+      <div class="cart-footer-buttons">
+        <button type="button" class="continue-shopping-btn" onclick="closeCartSplash()">Continue Shopping</button>
+        <button type="button" class="checkout-splash-btn" onclick="openCheckout()">Proceed to Checkout</button>
+      </div>
+    </div>
   `;
-
-  document.getElementById("count").innerText = cart.reduce((sum, item) => sum + item.qty, 0);
 }
 
-function inc(i) { cart[i].qty++; updateCartUI(); }
-function dec(i) { if(cart[i].qty > 1){ cart[i].qty--; updateCartUI(); } }
-function removeItem(i) { cart.splice(i, 1); updateCartUI(); }
+function inc(i) {
+  cart[i].qty++;
+  saveCartToStorage();
+  updateCartUI();
+}
+
+function dec(i) {
+  if (cart[i].qty > 1) {
+    cart[i].qty--;
+    saveCartToStorage();
+    updateCartUI();
+  }
+}
+
+function removeItem(i) {
+  cart.splice(i, 1);
+  saveCartToStorage();
+  updateCartUI();
+}
 
 /* ================= NORMAL ORDER CHECKOUT & INVOICE CONFIRMATION ================= */
 function openCheckout(){
   if(cart.length === 0) { alert("Your cart is empty!"); return; }
+  closeCartSplash();
   document.getElementById("checkoutModal").style.display = "flex";
 }
 
@@ -1849,8 +2211,7 @@ function submitOrder(){
     total: cart.reduce((sum, i) => sum + i.price * i.qty, 0)
   };
 
-  drawer.classList.remove("open");
-  overlay.classList.remove("show");
+  closeCartSplash();
 
   fetch(API_URL, {
     method: "POST",
@@ -1866,6 +2227,7 @@ function submitOrder(){
       status.innerText = "";
 
       cart = [];
+      saveCartToStorage();
       updateCartUI();
 
       document.getElementById("custName").value = "";
@@ -1894,7 +2256,7 @@ function submitCustomRequest() {
 
   let projectName = document.getElementById("customProjectName").value.trim();
   let fileUrl = document.getElementById("customFileUrl").value.trim();
-  let qty = parseInt(document.getElementById("customQty").value) || 1;
+  let qty = parseInt(document.getElementById("customQty").value, 10) || 1;
   let color = document.getElementById("customColor").value;
   let notes = document.getElementById("customNotes").value.trim();
   
